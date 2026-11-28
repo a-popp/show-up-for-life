@@ -7,6 +7,7 @@
 - **"Shall" means mandatory.** Requirements describe the required outcome; choose the implementation method unless a requirement constrains it.
 - **Bracketed values `[ ]` are proposed defaults or open decisions.** Implement a bracketed value as a configurable default so it can be changed without code changes. Do not treat it as final. Open decisions are listed in Appendix B.
 - **Do not guess on open decisions.** If a requirement depends on an item in Appendix B, implement the proposed default, isolate the behavior behind configuration, and flag it for human review.
+- **Decision resolutions.** Appendix B decisions resolved through human review are recorded in [`docs/product/open-decisions.md`](docs/product/open-decisions.md); those resolutions control implementation even when this document preserves the original bracketed or contract-derived wording.
 - **Source code shall reside in an Acme Inc-controlled repository from the first commit.**
 - **When requirements conflict,** the priority order is: Section 1.2 framing requirement, then Task 4 (trust and safety), Task 5 (privacy), Task 7 (ethical design), then the remaining tasks. Flag the conflict to a human reviewer.
 

@@ -8,6 +8,7 @@ This is the architectural direction, not deployed infrastructure. Phase 00 estab
 - Use strict module boundaries inside the monolith rather than premature microservices.
 - Prefer database-backed jobs/outbox patterns for reminders, cancellation evaluation, and email delivery; no Redis initially unless a concrete requirement justifies it.
 - Validate input server-side, enforce authorization server-side, and keep secrets out of the browser.
+- Keep approved product timing defaults in typed server configuration with non-secret environment overrides rather than scattering hard-coded values through feature code.
 - Design around data minimization, export/delete behavior, and sensitive visibility rules from the start.
 - Optimize for low cost, low operational burden, accessibility, and maintainability by one maintainer.
 

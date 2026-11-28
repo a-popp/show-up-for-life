@@ -42,9 +42,9 @@ knowledge:
       python scripts/check_secrets.py --all
       python -m unittest discover -s tests -v
       .venv-tools/bin/pre-commit run --all-files
-  - name: future-app-checks
+  - name: application-checks
     contents: |
-      Once package.json exists, use npm ci and the repository's lint/test/build scripts. Do not invent a second package manager; use npm and package-lock.json.
+      Use npm ci and the repository's lint/test/build scripts. Do not invent a second package manager; use npm and package-lock.json.
   - name: deployment-boundary
     contents: |
       Do not provision DigitalOcean or Mailgun resources, send real email, or deploy without explicit user approval. Deployment scaffolding is planning-only until the user approves a separate deployment task.

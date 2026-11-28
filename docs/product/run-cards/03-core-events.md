@@ -12,8 +12,10 @@ Prove the central commitment model using the simplest event type. This phase est
 
 ## Requirement trace
 
-- Section 3.3 — planned events, yes/no/undecided-until-cutoff
-- Task 1 — reduce coordination friction and ambiguity
+- Section 3.2 — plans and events
+- Section 3.3 — honest commitment and cutoff resolution
+- Section 3.9(b) — one-off planned event workflow
+- Section 1.2 — nonjudgmental framing
 - Task 7 — nonjudgmental commitment/withdrawal
 - Section 8.1 — follow-through and cancellation measurement prerequisites
 

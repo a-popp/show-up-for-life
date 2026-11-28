@@ -23,8 +23,9 @@ services:
       - key: DATABASE_URL
         value: ${db.DATABASE_URL}
         scope: RUN_TIME
-      # MAILGUN_API_KEY and other sensitive values must be configured as secrets
-      # through approved secret management, not committed here.
+      # Production planning must also set APP_BASE_URL and BETTER_AUTH_URL.
+      # BETTER_AUTH_SECRET, MAILGUN_API_KEY, and other sensitive values must be
+      # configured as secrets through approved secret management, not committed here.
 
 databases:
   - name: db

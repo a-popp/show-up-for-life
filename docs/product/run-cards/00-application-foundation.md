@@ -1,6 +1,6 @@
 # Phase 00 — Application foundation
 
-> **Status:** Implemented; verified locally and in GitHub CI at phase completion<br>
+> **Status:** Implemented; verified at completion<br>
 > **Depends on:** None<br>
 > **Release significance:** Development foundation only; not user-facing
 
@@ -26,7 +26,7 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 - Drizzle ORM, migration tooling, and initial database configuration
 - Better Auth integration skeleton without production secrets
 - Configuration validation for required environment variables using non-secret examples
-- Feature/configuration mechanism for bracketed design values
+- Typed configuration mechanism for approved product timing defaults
 - Structured server-side logging and health endpoint
 - Database-backed job/outbox primitives suitable for later workers
 - Unit, integration, component, and E2E test scaffolding
@@ -55,7 +55,7 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 
 - Add root application package files and lockfile.
 - Add local PostgreSQL development option, preferably Docker Compose if approved; alternatively document a user-managed local PostgreSQL instance.
-- No DigitalOcean, Mailgun, hosted auth, analytics, Redis, or worker infrastructure.
+- No DigitalOcean, Mailgun, hosted auth, analytics, Redis, or hosted worker infrastructure.
 
 ## Test and verification gates
 
@@ -91,6 +91,7 @@ Resolved during implementation planning:
 4. Node.js 26 LTS is the current application runtime, with `.nvmrc`, package engines, and type definitions kept major-version aligned.
 5. PostgreSQL 18 remains the intentional local/CI database major because it is the newest version currently supported for new DigitalOcean managed PostgreSQL clusters. PostgreSQL 19 adoption requires architecture review and DigitalOcean support.
 6. GitHub Actions has been observed green after the first approved push.
+7. Approved product timing defaults are centralized in `src/server/config/product.ts` and can be overridden through non-secret `PRODUCT_*` environment variables.
 
 Remaining environment checks:
 

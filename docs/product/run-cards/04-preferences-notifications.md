@@ -12,9 +12,9 @@ Ensure invitations are relevant, wanted, and explainable. User preferences are f
 
 ## Requirement trace
 
-- Section 3.8 — customized filters and criteria
-- Section 3.9 — event criteria, eligibility, and disinterest signals
-- Section 3.11 — timely privacy-protective notifications and reminder preferences
+- Section 3.12 — filters and eligibility criteria
+- Section 3.11 — location constraints used by filters
+- Section 3.7 — timely privacy-protective notifications and reminder preferences
 - Task 5 — privacy-protective communication
 
 Use `/trace-requirements` before implementation and map concrete tickets/commits back to these requirements.

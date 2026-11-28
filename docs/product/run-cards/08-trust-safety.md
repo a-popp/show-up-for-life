@@ -12,7 +12,7 @@ Operationalize user protection. Blocking and reporting must work across the prod
 
 ## Requirement trace
 
-- Section 3.12 — share plan with trusted contact
+- Task 4.4 — user controls, including sharing a plan with a trusted contact
 - Task 4 — age assurance, blocking/reporting/exit, scams/impersonation/harassment, first-time meeting safety
 - Priority order — trust/safety outranks convenience and growth
 

@@ -12,7 +12,7 @@ Create the trusted relationship graph and group structures that later control in
 
 ## Requirement trace
 
-- Section 3.2 — friend connections and group membership
+- Section 3.6 — friendships, groups, and community membership
 - Confirmed decision — mutual friendship
 - Confirmed decision — group visibility owner-controlled as invite-only, private-searchable, or public
 - Task 4 — blocking/reporting/exit interaction

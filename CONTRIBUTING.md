@@ -4,7 +4,7 @@ This is currently a solo-maintained hobby project. The repository is public, and
 
 ## Before making changes
 
-1. Read `design.md` for product requirements and open decisions.
+1. Read `design.md` for product requirements and `docs/product/open-decisions.md` for the current decision register.
 2. Use `/trace-requirements` in Devin before implementing product behavior.
 3. Keep changes small, cost-conscious, privacy-protective, and accessible.
 4. Do not commit secrets, local environment files, private keys, or certificates.

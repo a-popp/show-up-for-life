@@ -4,7 +4,7 @@ The repository is public. Treat every commit, issue, pull request, workflow log,
 
 ## Current public-repository posture
 
-Public repositories can use GitHub-native secret scanning, push protection, dependency review, and code scanning without GitHub Advanced Security. Because the visibility transition is recent, manually confirm which settings are enabled rather than assuming they are active. Local pre-commit scanning and CI gitleaks remain defense-in-depth even when GitHub-native controls are enabled.
+Public repositories can use GitHub-native secret scanning, push protection, dependency review, and code scanning without GitHub Advanced Security. The project owner confirmed on 2026-11-28 that secret scanning/push protection, Dependabot alerts and security updates, private vulnerability reporting, and required checks are enabled. Rulesets have not been implemented yet, so the exact branch-protection behavior still needs review before production reliance. Local pre-commit scanning and CI gitleaks remain defense-in-depth even when GitHub-native controls are enabled.
 
 The dependency-review action should now be available because the repository is public. If it still fails with `Forbidden`, inspect dependency-graph/security settings and the action error before merging further dependency changes. `npm audit` remains a local/CI vulnerability gate, but it is not a complete substitute for introduced-dependency and license review.
 
@@ -12,11 +12,11 @@ The dependency-review action should now be available because the repository is p
 
 - [ ] Scan full git history with the custom scanner and gitleaks.
 - [ ] Rotate/revoke any credential that may ever have been exposed before cleaning history.
-- [ ] Confirm free public-repository secret scanning and push protection are enabled where available.
-- [ ] Confirm Dependabot alerts and security updates are enabled.
-- [ ] Enable private vulnerability reporting.
-- [ ] Transition from direct-to-main development to protected main/rulesets requiring checks.
-- [ ] Require pull-request review or at least required status checks before merge.
+- [x] Confirm free public-repository secret scanning and push protection are enabled where available. User-confirmed 2026-11-28.
+- [x] Confirm Dependabot alerts and security updates are enabled. User-confirmed 2026-11-28.
+- [x] Enable private vulnerability reporting. User-confirmed 2026-11-28.
+- [ ] Implement branch rulesets and document how they interact with the existing required checks.
+- [x] Require pull-request review or at least required status checks before merge. Required checks user-confirmed 2026-11-28.
 - [ ] Review issues, pull requests, wiki content, releases, and workflow logs for sensitive data.
 - [ ] Confirm `LICENSE`, `SECURITY.md`, and public-facing documentation are accurate.
 - [ ] Confirm no secrets, personal data, private hostnames, or private operational details exist in history.
@@ -35,7 +35,7 @@ The dependency-review action should now be available because the repository is p
 
 ## Static application security testing
 
-No active CodeQL workflow is included yet. Feature availability is no longer the blocker because the repository is public; this is deferred implementation work, not a permanent omission. Add a minimal JavaScript/TypeScript SAST workflow such as CodeQL or Semgrep, pinned to full SHAs where applicable and scoped to relevant paths, before public beta reliance. Do not make the beta public without reviewing the resulting high/critical findings.
+No repository-owned CodeQL workflow file is included yet. At the time of this documentation alignment, GitHub default code scanning has been observed running dynamic CodeQL analysis for Python, JavaScript/TypeScript, and GitHub Actions on `main`; repository settings should still be manually confirmed. A minimal explicit workflow can be added later if customized paths, queries, or scan behavior are needed. Do not make the beta public without reviewing the resulting high/critical findings.
 
 ## Repository deletion and destructive actions
 

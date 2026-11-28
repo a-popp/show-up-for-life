@@ -4,7 +4,7 @@ Show Up For Life is a planned responsive web application that helps people turn 
 
 ## Current status
 
-This repository now contains the **Phase 00 application foundation**: a strict TypeScript/Next.js shell, PostgreSQL/Drizzle foundation, Better Auth integration skeleton, database-backed job/outbox primitives, and test/CI harnesses. It does not yet contain user-facing account, event, matching, notification, or social product behavior. No cloud or email resources have been provisioned.
+This repository now contains the **Phase 00 application foundation**: a strict TypeScript/Next.js shell, PostgreSQL/Drizzle foundation, Better Auth integration skeleton, database-backed job/outbox primitives, typed product timing configuration, and test/CI harnesses. It does not yet contain user-facing account, event, matching, notification, or social product behavior. This repository does not provision cloud or email resources, and none should be created without explicit approval.
 
 Much of the implementation and documentation is developed through AI-agent-assisted workflows under human direction and review. The documentation is written both for people working manually and for future agent sessions; agent guidance does not replace verification or human accountability.
 
@@ -50,6 +50,21 @@ The implementation direction is a TypeScript modular monolith using Next.js/Reac
 
    For a diagnostic single polling batch that exits afterward, use `npm run worker -- --once`.
 
+### Product timing configuration
+
+Approved product timing defaults are centralized in `src/server/config/product.ts`. They can be changed without code edits through optional, non-secret environment variables in `.env.local` or future deployment configuration:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PRODUCT_SPONTANEOUS_RESPONSE_DEFAULT_MINUTES` | `30` | Default host response window for spontaneous events |
+| `PRODUCT_SPONTANEOUS_RESPONSE_MIN_MINUTES` | `10` | Minimum host-selectable response window |
+| `PRODUCT_SPONTANEOUS_RESPONSE_MAX_MINUTES` | `120` | Maximum host-selectable response window |
+| `PRODUCT_SPONTANEOUS_AVAILABILITY_DEFAULT_MINUTES` | `120` | Default spontaneous-availability duration |
+| `PRODUCT_SPONTANEOUS_AVAILABILITY_MAX_MINUTES` | `720` | Maximum spontaneous-availability duration |
+| `PRODUCT_THRESHOLD_LEAD_TIME_HOURS` | `24` | Standard minimum-threshold lead-time boundary |
+
+Blank or unset values use the defaults. Restart the application or worker after changing them. Values are validated as positive integers; the spontaneous response default must stay within its configured range, and the availability default must not exceed its maximum. Future event validation must also ensure that a response window closes before the event start time. For non-spontaneous events, threshold deadlines must occur at least the configured number of hours before the event start; events created with less lead time require the approved validation rule rather than a hidden exception.
+
 Useful checks:
 
 ```bash
@@ -88,7 +103,7 @@ On Linux/macOS, use `.venv-tools/bin/pre-commit` instead of `.venv-tools/Scripts
 ## Secret-handling rules
 
 - Never commit real `.env` files, tokens, private keys, certificates, passwords, or connection strings.
-- Use `.env.example` only for blank placeholders.
+- Use `.env.example` only for blank values and explicitly safe local placeholders.
 - Do not paste secrets into chat, issues, pull requests, workflow files, or shell commands.
 - If a secret may have leaked, rotate/revoke it first, then clean the repository history as needed. Deleting the file alone is not sufficient.
 
@@ -104,7 +119,7 @@ See [`docs/security/secrets.md`](docs/security/secrets.md) for the full policy.
 ## Key documentation
 
 - Product requirements: [`design.md`](design.md)
-- Open product decisions: [`docs/product/open-decisions.md`](docs/product/open-decisions.md)
+- Product decision register: [`docs/product/open-decisions.md`](docs/product/open-decisions.md)
 - Target architecture: [`docs/architecture/target-architecture.md`](docs/architecture/target-architecture.md)
 - CI/CD overview: [`docs/ci-cd/overview.md`](docs/ci-cd/overview.md)
 - Future App Platform runbook: [`docs/ci-cd/app-platform.md`](docs/ci-cd/app-platform.md)

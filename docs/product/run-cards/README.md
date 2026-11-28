@@ -25,6 +25,11 @@ These run cards divide the design implementation into explicit, independently ga
 - Reliability indicator: no default indicator; any future implementation is opt-in and non-punitive
 - Notifications: in-app plus transactional email; no SMS/push initially
 - Threshold counting: host counts toward minimum; events return to pending if attendance drops before the deadline
+- Commitment model: firm Yes/No; undecided responses convert to No at cutoff
+- Spontaneous response window: default 30 minutes; host-configurable from 10 minutes to 2 hours
+- Spontaneous availability: default 2 hours; maximum 12 hours
+- Minimum-threshold lead time: 24 hours
+- Initial service targets: 99.0% monthly availability, 24-hour RTO/RPO, critical/high security findings closed within 15/30 days, blocking accessibility defects resolved within 30 days
 - Language: English at launch, i18n-ready
 - Exact-address geocoding: recommended deferral pending provider/privacy review
 
@@ -32,7 +37,7 @@ These run cards divide the design implementation into explicit, independently ga
 
 | Phase | Run card | Depends on | Status |
 |---|---|---|---|
-| 00 | [Application foundation](00-application-foundation.md) | None | Locally verified; CI observation pending push |
+| 00 | [Application foundation](00-application-foundation.md) | None | Implemented; initial CI verification passed |
 | 01 | [Identity, profile, and privacy baseline](01-identity-privacy-baseline.md) | Phase 00 | Not started |
 | 02 | [Friendships, blocking, and groups](02-relationships-groups.md) | Phase 01 | Not started |
 | 03 | [Core event engine and one-off planned events](03-core-events.md) | Phases 01–02 | Not started |

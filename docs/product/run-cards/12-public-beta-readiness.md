@@ -12,7 +12,7 @@ Verify that the product is safe, operable, recoverable, affordable, and complian
 
 ## Requirement trace
 
-- Task 2 — adults-only operating model
+- Task 4 — adults-only operating model and trust/safety controls
 - Task 5 — privacy rights and controls
 - Task 9 — security/compliance baseline
 - Task 10 — portability/backup/retention
@@ -33,11 +33,12 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 - Accessibility regression pass
 - Operational dashboard/health/logging validation
 - Cost review and shutdown/scale-down plan
+- Service-level validation against the approved 99.0% monthly availability, 24-hour RTO/RPO, and remediation targets
 
 ## Explicitly out of scope or deferred
 
 - Actual cloud/email provisioning without explicit user approval
-- Public repository visibility change without user action/approval
+- Additional repository visibility or sharing changes without user action/approval
 - Real email sends before Mailgun approval/configuration
 - Premature scaling or additional paid services
 
@@ -74,7 +75,7 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 
 - A clean production-like environment can be migrated, booted, backed up, restored, and rolled back.
 - All critical user flows pass E2E/accessibility/security checks.
-- The operator consciously approves open risks and service-level targets.
+- The operator consciously approves residual risks and verifies the approved service-level targets.
 
 Before completion, run `/verify` and the repository validation suite appropriate to the files changed.
 
@@ -83,15 +84,14 @@ Before completion, run `/verify` and the repository validation suite appropriate
 - Approve provisioning and any cloud/email spend explicitly.
 - Configure provider secrets using secure secret storage.
 - Decide custom domain/service naming.
-- Perform GitHub public-repository hardening before visibility changes.
+- Complete and confirm the GitHub public-repository hardening checklist; the repository visibility transition has already occurred.
 - Run final go/no-go review.
 
 ## Outstanding questions before implementation
 
-1. What are the concrete service-level targets currently placeholdered in Appendix B?
-2. Should the worker run in the same container initially or as a separate low-cost worker?
-3. What production domain/name and sender identity should be used?
-4. What monthly cost ceiling triggers scale-down or shutdown review?
+1. Should the worker run in the same container initially or as a separate low-cost worker?
+2. What production domain/name and sender identity should be used?
+3. What monthly cost ceiling triggers scale-down or shutdown review?
 
 ## Completion criteria
 

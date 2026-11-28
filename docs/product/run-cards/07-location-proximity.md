@@ -12,7 +12,7 @@ Implement practical United States postal/city location and proximity controls wh
 
 ## Requirement trace
 
-- Section 3.7 — postal code/city, optional named areas, radius, venue visibility
+- Section 3.11 — postal code/city, optional named areas, radius, and venue visibility
 - Task 5 — location privacy and sensitive-data minimization
 - Confirmed decision — one-country USA launch
 

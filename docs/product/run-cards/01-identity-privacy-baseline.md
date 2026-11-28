@@ -13,9 +13,8 @@ Establish safe accounts before any social graph or invitation behavior exists. U
 ## Requirement trace
 
 - Section 3.1 — account creation, authentication, MFA/passkeys
-- Task 2 — adults-only service and proportionate verification
+- Task 4 — adults-only age assurance, proportionate verification, and clear non-guarantee of safety
 - Task 5 — consent, privacy rights, data minimization
-- Task 4 — clear non-guarantee of safety
 
 Use `/trace-requirements` before implementation and map concrete tickets/commits back to these requirements.
 

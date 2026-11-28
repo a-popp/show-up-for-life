@@ -24,13 +24,12 @@ CI/CD is scaffolded for low cost and immediate workspace validation. Nothing dep
 - Runtime-sensitive updates must preserve the validated alignment among `.nvmrc`, package engines, `@types/node`, local PostgreSQL, and CI PostgreSQL.
 - PostgreSQL remains at major version 18 until DigitalOcean managed PostgreSQL support and the production architecture deliberately change.
 
-## Activation steps after pushing
+## Ongoing operational review
 
-1. Confirm the workflows appear under GitHub Actions.
-2. Run `CI` manually once with workflow dispatch.
-3. Inspect the workspace, secret-scan, and dependency-review jobs.
-4. Resolve any GitHub-hosted runner differences, especially Windows/Linux path or pre-commit environment assumptions.
-5. Before production deployment or public-beta reliance, complete `../security/github-hardening.md`.
+1. Check current workflow status in GitHub Actions after pushes and before relying on a branch.
+2. Inspect workspace validation, secret-scan, dependency-review, Node application, and code-scanning results as applicable.
+3. When failures occur, resolve GitHub-hosted runner differences, especially Windows/Linux path or pre-commit environment assumptions.
+4. Before production deployment or public-beta reliance, complete `../security/github-hardening.md`.
 
 ## Cost rules
 

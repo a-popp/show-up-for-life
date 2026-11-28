@@ -12,8 +12,9 @@ Support durable communities and low-turnout resilience through recurring gatheri
 
 ## Requirement trace
 
-- Section 3.4 — recurring events and series-level commitment
-- Section 3.6 — minimum-attendance thresholds
+- Section 3.9(a) — recurring event workflow
+- Section 3.13 — minimum-attendance thresholds
+- Section 3.5 — resilient gatherings
 - Confirmed decision — host counts toward minimum
 - Confirmed decision — confirmed events return to pending if attendance drops before deadline
 
@@ -26,7 +27,7 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 - Occurrence-level RSVP overrides
 - Skip/cancel one occurrence without leaving series
 - Per-occurrence cutoff and cancellation behavior
-- Optional minimum-attendance thresholds
+- Optional minimum-attendance thresholds using the approved 24-hour lead-time boundary
 - Transparent host-inclusive committed count
 - Pending/confirmed/pending threshold transitions before deadline
 - Automatic neutral cancellation for unmet threshold at deadline

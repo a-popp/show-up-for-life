@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a suspected vulnerability. Use GitHub private vulnerability reporting for this repository when it is enabled. If private reporting is not available, contact the repository owner through the GitHub profile associated with `a-popp` and avoid including sensitive details until a private channel is established.
+Please do not open a public issue for a suspected vulnerability. Use GitHub private vulnerability reporting for this repository. If that channel is unavailable, contact the repository owner through the GitHub profile associated with `a-popp` and avoid including sensitive details until a private channel is established.
 
 ## Credential exposure
 

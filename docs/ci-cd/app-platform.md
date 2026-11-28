@@ -10,6 +10,10 @@ This runbook is planning documentation only. Do not provision resources or mutat
 - No per-pull-request preview apps initially because they increase cost.
 - No Redis, object storage, CDN, custom domain, or additional service unless a concrete need is approved.
 
+The current example intentionally models only the web service. It is not a complete production topology once background jobs are required; worker placement remains a Phase 12 decision. It also does not enumerate every required runtime variable: production deployment planning must account for `APP_BASE_URL`, `BETTER_AUTH_URL`, the secret `BETTER_AUTH_SECRET`, database settings, and future Mailgun settings.
+
+Approved initial service targets are 99.0% monthly production availability, 24-hour recovery time objective (RTO), and 24-hour recovery point objective (RPO). Deployment and backup planning must show how the selected resources can meet those targets or explicitly document accepted gaps.
+
 Check current DigitalOcean and Mailgun pricing at planning time; do not hard-code prices in repository documentation.
 
 ## Deployment gating
@@ -21,6 +25,8 @@ Check current DigitalOcean and Mailgun pricing at planning time; do not hard-cod
 3. use an Actions-controlled deployment gate or a deployment model that cannot bypass checks.
 
 ## Manual pre-provisioning checklist
+
+At the time of this documentation alignment, DigitalOcean documented Node.js buildpack support through Node.js `26.12.1`, while this repository requires a minimum of `26.13.1`. The project owner has decided to retain Node.js `26.13.1` as the current LTS baseline, so provisioning remains blocked until DigitalOcean support catches up or the owner deliberately revisits that decision. Recheck the current buildpack documentation rather than relying on this dated note.
 
 - [ ] Application exists and builds locally with `npm ci` and production build command.
 - [ ] Current DigitalOcean Node.js buildpack supports the minimum Node.js version required by `package.json`.

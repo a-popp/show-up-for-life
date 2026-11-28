@@ -14,7 +14,7 @@ Make accessibility and inclusion part of the shipped product rather than a late 
 
 - Task 7 — no-shame, no-pressure ethical design
 - Task 8 — WCAG 2.2 AA, inclusive/plain-language design
-- Section 8.2 — loneliness reduction and low-pressure participation measures
+- Section 8.1 — wellbeing, inclusion/accessibility, and low-pressure participation measures
 
 Use `/trace-requirements` before implementation and map concrete tickets/commits back to these requirements.
 

@@ -13,7 +13,7 @@ Measure whether the product creates real-world connection and reliable coordinat
 ## Requirement trace
 
 - Section 8.1 — feasibility, follow-through, safety, accessibility, usability, privacy, inclusion, cost measures
-- Section 8.2 — loneliness reduction and ethical engagement measures
+- Section 8.1 — wellbeing, real-world connection, and ethical engagement measures
 - Task 12 — controlled experimentation and privacy-preserving analysis
 
 Use `/trace-requirements` before implementation and map concrete tickets/commits back to these requirements.

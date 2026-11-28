@@ -12,7 +12,7 @@ Enable near-term, low-friction gathering while preserving strict visibility cont
 
 ## Requirement trace
 
-- Section 3.5 — spontaneous events and short response windows
+- Section 3.9(c) — spontaneous events and short response windows
 - Section 3.10 — availability/location visibility and attendee discovery
 - Confirmed decision — availability/search visibility off by default with explicit opt-in
 - Task 5 — sensitive availability data minimization
@@ -23,12 +23,12 @@ Use `/trace-requirements` before implementation and map concrete tickets/commits
 
 - Scheduled availability entry per event type
 - Spontaneous availability with user-selected expiry
-- Default two-hour and maximum twelve-hour spontaneous visibility windows
+- Approved default two-hour and maximum twelve-hour spontaneous availability durations
 - Per-relationship and per-event-type visibility controls
 - Explicit opt-in attendee search/discovery
 - Spontaneous event creation optimized for speed
 - Invitations/notifications for matching available users
-- Short response windows and automatic expiration to No
+- Host-selected short response windows using the approved 30-minute default and 10-minute-to-2-hour range, with automatic expiration to No
 - Capacity/waitlist handling for spontaneous events
 - Ability to withdraw availability without explanation
 
