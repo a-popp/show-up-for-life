@@ -4,7 +4,7 @@ Show Up For Life is a planned responsive web application that helps people turn 
 
 ## Current status
 
-This repository now contains the **Phase 00 application foundation** and the **Phase 01 identity/privacy baseline**: email+password accounts with TOTP and passkey second factors, email verification through a local dev-capture adapter, 18+ attestation and privacy consent capture, profile/time-zone management, session management, JSON data export, and self-service account deletion. It does not yet contain event, matching, notification, or social product behavior, and email delivery is local-only (no external provider). This repository does not provision cloud or email resources, and none should be created without explicit approval.
+This repository now contains the **Phase 00 application foundation** and the **Phase 01 identity/privacy baseline**: email+password accounts with TOTP and passkey second factors, email verification through a local dev-capture adapter, 18+ attestation and privacy consent capture, a public versioned privacy notice at `/privacy`, profile/time-zone management, session management, JSON data export, and self-service account deletion. It does not yet contain event, matching, notification, or social product behavior, and email delivery is local-only (no external provider). This repository does not provision cloud or email resources, and none should be created without explicit approval.
 
 Much of the implementation and documentation is developed through AI-agent-assisted workflows under human direction and review. The documentation is written both for people working manually and for future agent sessions; agent guidance does not replace verification or human accountability.
 

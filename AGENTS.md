@@ -5,6 +5,7 @@
 - Never commit, print, or expose secrets, real dotenv files, private keys, certificates, passwords, or tokens. Rotate exposed credentials before cleanup.
 - Do not provision or mutate cloud/email resources, send real email, push to remote repositories, or perform destructive actions without explicit user approval.
 - Minimize cost and operational complexity. Prefer the planned TypeScript/Next.js modular monolith, PostgreSQL, database-backed jobs/outbox, and simple DigitalOcean hosting over premature services.
+- `NODE_ENV=production` means a production *build*, not a production *deployment*. Environment-sensitive behavior (database SSL, dev tooling, test hooks, external network calls) must key off `APP_ENV` (`development`/`test`/`production`), never off `NODE_ENV` alone.
 - Use `/trace-requirements` before implementing product behavior, `/align-documentation` when documentation may diverge from implementation or before public/release transitions, and `/verify` before completion.
 - Keep commits free of local machine paths, personal secrets, and private operational details.
 

@@ -96,7 +96,7 @@ All resolved through the megaplan decisions recorded in the implementation recor
 3. Immediate account deletion with an export offer; no grace period, no retention leverage.
 4. Sign-in is allowed before email verification, with a persistent non-blocking banner and resend option.
 5. Baseline hardening: minimum 12-character passwords, Have I Been Pwned breach screening, Better Auth rate limiting, and application-level rate limiting on sensitive routes.
-6. Transactional email through the existing outbox table with a local dev-capture adapter and a `/dev/mailbox` viewer that is hard-blocked in production.
+6. Transactional email through the existing outbox table with a local dev-capture adapter and a `/dev/mailbox` viewer hidden in production builds and environments (explicitly available only when `APP_ENV=test` in CI).
 7. Session checks in server components and route handlers rather than edge middleware.
 
 ### What was built
@@ -107,6 +107,8 @@ All resolved through the megaplan decisions recorded in the implementation recor
 - Account area: profile editing (display name, user-controlled time zone), security page (password change, TOTP enrollment with backup codes, passkey management, session revocation), privacy page (consent records, JSON export, self-service deletion).
 - Privacy architecture: data-owner registry (`src/server/privacy/registry.ts`) so later modules register export/delete behavior instead of retrofitting.
 - Email pipeline: outbox adapter, dev-capture mailer, verification and reset templates, worker processing.
+- Public privacy notice (`/privacy`) with an immutable versioned registry (`src/server/privacy/notices/`): superseded versions remain readable at `/privacy/<version>`, consent records link to the exact acknowledged text, and new sign-ups always record the registry's current version.
+- Environment separation fixes proven by CI failure analysis: database SSL follows `APP_ENV` rather than build mode, trusted auth origins are loopback-aware, and the CI Node job runs with `APP_ENV=test` (which also disables Have I Been Pwned network calls in CI).
 
 ### Test evidence
 
@@ -115,10 +117,11 @@ All resolved through the megaplan decisions recorded in the implementation recor
 - `tests/e2e/auth.spec.ts`: full lifecycle in a browser (sign up, verify via dev mailbox, update profile, sign out/in, export download, delete, post-deletion sign-in failure)
 - `tests/e2e/accessibility.spec.ts`: axe WCAG 2.x A/AA checks for the auth pages
 - TOTP enrollment and two-factor sign-in redirect verified manually against the live development server
+- `tests/unit/privacy-notices.test.ts`: registry integrity, consent-version currency, uniqueness
+- Full E2E suite reproduced and passes under exact CI conditions (production build, `APP_ENV=test`) after the environment fixes; passkey registration additionally verified manually by the user on a real browser
 
 ### Remaining manual steps and deferrals
 
-- Passkey registration must be validated once on a real device/browser before relying on it; WebAuthn ceremonies need authenticator hardware or a virtual authenticator.
 - Copy review (adult-only, verification non-guarantee, privacy notice) remains a user approval step before public beta.
 - Mailgun production integration remains deferred to the deployment phase; only local dev-capture delivery exists.
 - The age-assurance report/review workflow is foundation-only (attestation records exist); moderation workflows arrive with Phase 08.

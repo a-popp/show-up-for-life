@@ -76,6 +76,7 @@ jobs:
           --health-timeout 3s
           --health-retries 12
     env:
+      APP_ENV: test
       DATABASE_URL: postgresql://showup@localhost:5432/showup_for_life
       PGPASSWORD: ci
       BETTER_AUTH_URL: http://localhost:3000

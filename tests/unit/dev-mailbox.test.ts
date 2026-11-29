@@ -16,4 +16,16 @@ describe('dev mailbox availability', () => {
     vi.stubEnv('APP_ENV', 'production');
     expect(isDevMailboxAvailable()).toBe(false);
   });
+
+  it('is available in the test environment even for production builds', () => {
+    vi.stubEnv('APP_ENV', 'test');
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(isDevMailboxAvailable()).toBe(true);
+  });
+
+  it('stays hidden in production builds without an explicit test environment', () => {
+    vi.stubEnv('APP_ENV', 'development');
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(isDevMailboxAvailable()).toBe(false);
+  });
 });

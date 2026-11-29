@@ -12,7 +12,20 @@ export type DevMailboxMessage = {
   payload: TransactionalEmailPayload;
 };
 
+/**
+ * Hidden whenever the deployment environment or build mode is production,
+ * unless the environment is explicitly test — CI runs production builds in
+ * which the mailbox is needed to complete email flows. A production
+ * deployment that forgets APP_ENV is still protected because production
+ * builds run with NODE_ENV=production.
+ */
 export function isDevMailboxAvailable(): boolean {
+  if (process.env.APP_ENV === 'production') {
+    return false;
+  }
+  if (process.env.APP_ENV === 'test') {
+    return true;
+  }
   return !isProduction();
 }
 

@@ -19,7 +19,7 @@ This lightweight matrix connects `design.md` requirements to implementation and 
 | 3.12 | Filters/eligibility | Not implemented | None | Transparency and fairness requirements |
 | 3.13 | Minimum-attendance thresholds | Not implemented; timing configuration started | `src/server/config/product.ts`; `tests/unit/product-config.test.ts` | OD-5 resolved; 24-hour lead-time default is configurable; threshold behavior still pending |
 | Task 4 | Trust and safety | Foundation started | 18+ attestation in `tests/integration/account.test.ts`; verification non-guarantee copy on sign-up page | Attestation records exist; report/review workflows arrive with Phase 08 |
-| Task 5 | Privacy/data protection | Baseline implemented | `src/server/privacy/`; export/delete proven in `tests/integration/account.test.ts` and `tests/e2e/auth.spec.ts` | Consent records, JSON export, immediate deletion with audit anonymization, data-owner registry for later modules |
+| Task 5 | Privacy/data protection | Baseline implemented | `src/server/privacy/`; export/delete proven in `tests/integration/account.test.ts` and `tests/e2e/auth.spec.ts`; notice registry in `tests/unit/privacy-notices.test.ts` | Consent records, JSON export, immediate deletion with audit anonymization, data-owner registry for later modules, public versioned privacy notice at `/privacy` |
 | Task 6 | Reliability signals/fairness | Not implemented | None | Must avoid shaming/penalties |
 | Task 7 | Ethical design/wellbeing | Not implemented | None | High-priority constraint |
 | Task 8 | Accessibility/inclusion | Foundation started | `tests/component/app-shell.test.tsx`; `tests/e2e/accessibility.spec.ts` | WCAG 2.2 AA direction; product UX not yet implemented |

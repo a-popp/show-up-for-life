@@ -12,6 +12,11 @@ CI/CD is scaffolded for low cost and immediate workspace validation. Nothing dep
 ## Current status and limitations
 
 - The Node application job is active and uses a disposable PostgreSQL 18 service plus an ephemeral test-only auth secret generated inside the job. Check GitHub Actions for the current branch/PR status rather than treating historical verification as current.
+- The Node job runs with `APP_ENV=test` because end-to-end tests exercise a production build (`next start`, `NODE_ENV=production`). Environment-sensitive behavior keys off `APP_ENV` rather than the build mode:
+  - Database SSL is required only when `APP_ENV=production` (CI/local PostgreSQL has no SSL; managed production databases reject non-SSL clients, so a misconfigured deployment fails loudly).
+  - The `/dev/mailbox` viewer is hidden in production builds and environments, with an explicit exception for `APP_ENV=test` so CI can complete email flows.
+  - Have I Been Pwned breach screening makes no network calls when `APP_ENV=test`, keeping CI self-contained.
+  - Authentication trusted origins are loopback-aware in every environment: when the configured base URL is localhost, both `localhost` and `127.0.0.1` are accepted; real domains are trusted exactly as configured.
 - Dependency review runs only for pull requests and does not currently gate direct pushes to `main`.
 - DigitalOcean App Platform auto-deploy, when configured later, may not wait for GitHub Actions checks. Before production/public reliance, use protected branches/pull-request checks or reconsider an Actions-controlled deployment gate.
 
