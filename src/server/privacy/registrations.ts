@@ -101,3 +101,4 @@ registerDataOwner({
     };
   },
 });
+import './relationship-registrations';

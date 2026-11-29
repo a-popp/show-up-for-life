@@ -15,6 +15,20 @@
       "when": 1795901881908,
       "tag": "0001_magical_albert_cleary",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795965415999,
+      "tag": "0002_naive_lady_mastermind",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795967025588,
+      "tag": "0003_mute_blazing_skull",
+      "breakpoints": true
     }
   ]
 }

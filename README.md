@@ -4,7 +4,7 @@ Show Up For Life is a planned responsive web application that helps people turn 
 
 ## Current status
 
-This repository now contains the **Phase 00 application foundation** and the **Phase 01 identity/privacy baseline**: email+password accounts with TOTP and passkey second factors, email verification through a local dev-capture adapter, 18+ attestation and privacy consent capture, a public versioned privacy notice at `/privacy`, profile/time-zone management, session management, JSON data export, and self-service account deletion. It does not yet contain event, matching, notification, or social product behavior, and email delivery is local-only (no external provider). This repository does not provision cloud or email resources, and none should be created without explicit approval.
+This repository now contains the **Phase 00 application foundation**, the **Phase 01 identity/privacy baseline**, and the **Phase 02 relationships/groups baseline**: email+password accounts with TOTP and passkey second factors, email verification through a local dev-capture adapter, 18+ attestation and privacy consent capture, a public versioned privacy notice at `/privacy`, profile/time-zone management, session management, JSON data export, and self-service account deletion — plus mutual-only friendships (expiring friend codes, requests, opt-in email discovery), silent blocking with a documented governance exception (`docs/product/block-enforcement.md`), and groups with three visibility modes, roles, invitations, join requests, invite links, and owner succession/archival. It does not yet contain event, matching, or notification product behavior, and email delivery is local-only (no external provider). This repository does not provision cloud or email resources, and none should be created without explicit approval.
 
 Much of the implementation and documentation is developed through AI-agent-assisted workflows under human direction and review. The documentation is written both for people working manually and for future agent sessions; agent guidance does not replace verification or human accountability.
 
@@ -50,9 +50,9 @@ The implementation direction is a TypeScript modular monolith using Next.js/Reac
 
    For a diagnostic single polling batch that exits afterward, use `npm run worker -- --once`.
 
-### Product timing configuration
+### Product timing and rate-limit configuration
 
-Approved product timing defaults are centralized in `src/server/config/product.ts`. They can be changed without code edits through optional, non-secret environment variables in `.env.local` or future deployment configuration:
+Approved product timing defaults and relationship/group rate limits are centralized in `src/server/config/product.ts`. They can be changed without code edits through optional, non-secret environment variables in `.env.local` or future deployment configuration:
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -62,6 +62,12 @@ Approved product timing defaults are centralized in `src/server/config/product.t
 | `PRODUCT_SPONTANEOUS_AVAILABILITY_DEFAULT_MINUTES` | `120` | Default spontaneous-availability duration |
 | `PRODUCT_SPONTANEOUS_AVAILABILITY_MAX_MINUTES` | `720` | Maximum spontaneous-availability duration |
 | `PRODUCT_THRESHOLD_LEAD_TIME_HOURS` | `24` | Standard minimum-threshold lead-time boundary |
+| `PRODUCT_LIMIT_FRIEND_REQUESTS_PER_DAY` | `30` | Maximum friend requests one user may send per day |
+| `PRODUCT_LIMIT_FRIEND_CODE_GENERATIONS_PER_DAY` | `10` | Maximum friend-code generations per user per day |
+| `PRODUCT_LIMIT_FRIEND_CODE_REDEMPTIONS_PER_HOUR` | `10` | Maximum friend-code redemption attempts per user per hour (anti-brute-force) |
+| `PRODUCT_LIMIT_GROUP_CREATIONS_PER_DAY` | `5` | Maximum groups one user may create per day |
+| `PRODUCT_LIMIT_GROUP_INVITATIONS_PER_DAY` | `50` | Maximum group invitations one user may send per day |
+| `PRODUCT_LIMIT_JOIN_REQUESTS_PER_DAY` | `20` | Maximum group join requests one user may submit per day |
 
 Blank or unset values use the defaults. Restart the application or worker after changing them. Values are validated as positive integers; the spontaneous response default must stay within its configured range, and the availability default must not exceed its maximum. Future event validation must also ensure that a response window closes before the event start time. For non-spontaneous events, threshold deadlines must occur at least the configured number of hours before the event start; events created with less lead time require the approved validation rule rather than a hidden exception.
 
@@ -120,6 +126,7 @@ See [`docs/security/secrets.md`](docs/security/secrets.md) for the full policy.
 
 - Product requirements: [`design.md`](design.md)
 - Product decision register: [`docs/product/open-decisions.md`](docs/product/open-decisions.md)
+- Block-enforcement contract: [`docs/product/block-enforcement.md`](docs/product/block-enforcement.md)
 - Target architecture: [`docs/architecture/target-architecture.md`](docs/architecture/target-architecture.md)
 - CI/CD overview: [`docs/ci-cd/overview.md`](docs/ci-cd/overview.md)
 - Future App Platform runbook: [`docs/ci-cd/app-platform.md`](docs/ci-cd/app-platform.md)

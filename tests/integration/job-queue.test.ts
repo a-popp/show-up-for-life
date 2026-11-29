@@ -123,7 +123,11 @@ describeWithDatabase('job and outbox primitives', () => {
     expect(second.inserted).toBe(false);
     expect(second.message.id).toBe(first.message.id);
 
-    const claimed = await claimOutboxMessages(requireClient().db, 10);
+    // Claim batch is deliberately generous: the shared test database
+    // accumulates legitimate pending outbox rows (verification emails from
+    // sign-up flows in other test files), and this test exercises status
+    // transitions rather than batch sizing.
+    const claimed = await claimOutboxMessages(requireClient().db, 500);
     const message = claimed.find(
       (candidate) => candidate.id === first.message.id,
     );

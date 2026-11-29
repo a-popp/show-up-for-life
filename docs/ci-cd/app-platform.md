@@ -10,7 +10,7 @@ This runbook is planning documentation only. Do not provision resources or mutat
 - No per-pull-request preview apps initially because they increase cost.
 - No Redis, object storage, CDN, custom domain, or additional service unless a concrete need is approved.
 
-The current example intentionally models only the web service. It is not a complete production topology once background jobs are required; worker placement remains a Phase 12 decision. It also does not enumerate every required runtime variable: production deployment planning must account for `APP_BASE_URL`, `BETTER_AUTH_URL`, the secret `BETTER_AUTH_SECRET`, database settings, and future Mailgun settings.
+The current example intentionally models only the web service. It is not a complete production topology once background jobs are required; worker placement remains a Phase 12 decision. It also does not enumerate every required runtime variable: production deployment planning must account for `APP_ENV=production` (a hard requirement — database SSL and production safety gates key off it), `APP_BASE_URL`, `BETTER_AUTH_URL`, the secret `BETTER_AUTH_SECRET`, database settings, and future Mailgun settings.
 
 Approved initial service targets are 99.0% monthly production availability, 24-hour recovery time objective (RTO), and 24-hour recovery point objective (RPO). Deployment and backup planning must show how the selected resources can meet those targets or explicitly document accepted gaps.
 

@@ -16,6 +16,12 @@ const productConfigSchema = z
     PRODUCT_SPONTANEOUS_AVAILABILITY_DEFAULT_MINUTES: positiveIntegerEnv(120),
     PRODUCT_SPONTANEOUS_AVAILABILITY_MAX_MINUTES: positiveIntegerEnv(720),
     PRODUCT_THRESHOLD_LEAD_TIME_HOURS: positiveIntegerEnv(24),
+    PRODUCT_LIMIT_FRIEND_REQUESTS_PER_DAY: positiveIntegerEnv(30),
+    PRODUCT_LIMIT_FRIEND_CODE_GENERATIONS_PER_DAY: positiveIntegerEnv(10),
+    PRODUCT_LIMIT_FRIEND_CODE_REDEMPTIONS_PER_HOUR: positiveIntegerEnv(10),
+    PRODUCT_LIMIT_GROUP_CREATIONS_PER_DAY: positiveIntegerEnv(5),
+    PRODUCT_LIMIT_GROUP_INVITATIONS_PER_DAY: positiveIntegerEnv(50),
+    PRODUCT_LIMIT_JOIN_REQUESTS_PER_DAY: positiveIntegerEnv(20),
   })
   .superRefine((value, context) => {
     if (
@@ -69,6 +75,16 @@ const productConfigSchema = z
     },
     thresholds: {
       minimumLeadTimeHours: value.PRODUCT_THRESHOLD_LEAD_TIME_HOURS,
+    },
+    rateLimits: {
+      friendRequestsPerDay: value.PRODUCT_LIMIT_FRIEND_REQUESTS_PER_DAY,
+      friendCodeGenerationsPerDay:
+        value.PRODUCT_LIMIT_FRIEND_CODE_GENERATIONS_PER_DAY,
+      friendCodeRedemptionsPerHour:
+        value.PRODUCT_LIMIT_FRIEND_CODE_REDEMPTIONS_PER_HOUR,
+      groupCreationsPerDay: value.PRODUCT_LIMIT_GROUP_CREATIONS_PER_DAY,
+      groupInvitationsPerDay: value.PRODUCT_LIMIT_GROUP_INVITATIONS_PER_DAY,
+      joinRequestsPerDay: value.PRODUCT_LIMIT_JOIN_REQUESTS_PER_DAY,
     },
   }));
 

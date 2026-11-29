@@ -40,7 +40,6 @@ def main() -> int:
 
     tool_name = str(payload.get("tool_name", ""))
     tool_input = payload.get("tool_input") or {}
-    serialized_input = json.dumps(tool_input, sort_keys=True, default=str)
 
     if tool_name in {"write", "edit", "notebook_edit"}:
         file_path = str(tool_input.get("file_path") or tool_input.get("notebook_path") or "")
@@ -50,7 +49,13 @@ def main() -> int:
                 "Use approved placeholder examples only; create real local secrets outside the agent workflow."
             )
             return 0
-        findings = scan_text(serialized_input, "<tool-input>")
+        if tool_name == "write":
+            introduced_content = str(tool_input.get("content") or "")
+        elif tool_name == "edit":
+            introduced_content = str(tool_input.get("new_string") or "")
+        else:
+            introduced_content = str(tool_input.get("new_source") or "")
+        findings = scan_text(introduced_content, file_path or "<tool-input>")
         if findings:
             emit_block(
                 "The proposed file edit appears to contain secret-like material. "

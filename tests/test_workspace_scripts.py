@@ -30,6 +30,37 @@ class SecretPatternTests(unittest.TestCase):
         findings = scan_text("pass" + f"word={value}\n")
         self.assertTrue(any(f.pattern_name == "generic-secret-assignment" for f in findings))
 
+    def test_allows_source_code_references_and_expressions(self) -> None:
+        text = (
+            "export const schema = z.object({\n"
+            "  password: passwordSchema,\n"
+            "  token: verificationToken,\n"
+            "  password: z.string().min(12),\n"
+            "});\n"
+        )
+        self.assertEqual(scan_text(text, "src/server/validation/account.ts"), [])
+
+    def test_detects_quoted_literal_in_source_code(self) -> None:
+        key = "pass" + "word"
+        value = "not-a-real-password-but-long"
+        for quote in ('"', "'", "`"):
+            with self.subTest(quote=quote):
+                findings = scan_text(key + ": " + quote + value + quote + "\n", "src/example.ts")
+                self.assertTrue(any(f.pattern_name == "generic-secret-assignment" for f in findings))
+                self.assertNotIn(value, findings[0].line)
+
+    def test_detects_json_quoted_key_literal(self) -> None:
+        key = "pass" + "word"
+        value = "not-a-real-password-but-long"
+        findings = scan_text('{"' + key + '":"' + value + '"}\n', "config.json")
+        self.assertTrue(any(f.pattern_name == "generic-secret-assignment" for f in findings))
+        self.assertNotIn(value, findings[0].line)
+
+    def test_detects_unquoted_literal_outside_source_code(self) -> None:
+        key = "pass" + "word"
+        findings = scan_text(key + ": correcthorsebutlong\n", "config.yaml")
+        self.assertTrue(any(f.pattern_name == "generic-secret-assignment" for f in findings))
+
     def test_allows_blank_or_placeholder_values(self) -> None:
         text = (
             "API" + "_KEY=placeholder\n"
@@ -108,6 +139,69 @@ class DevinHookTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "")
+
+    def test_pre_tool_guard_allows_source_references(self) -> None:
+        result = self.run_hook(
+            "pre_tool_guard.py",
+            {
+                "hook_event_name": "PreToolUse",
+                "tool_name": "edit",
+                "tool_input": {
+                    "file_path": "src/server/validation/account.ts",
+                    "old_string": "",
+                    "new_string": (
+                        "password: passwordSchema,\n"
+                        "token: verificationToken,\n"
+                        "password: z.string().min(12),\n"
+                    ),
+                },
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_pre_tool_guard_blocks_quoted_literal_write(self) -> None:
+        key = "pass" + "word"
+        literal = "not-a-real-password-but-long"
+        content = key + ': "' + literal + '"\n'
+        result = self.run_hook(
+            "pre_tool_guard.py",
+            {
+                "hook_event_name": "PreToolUse",
+                "tool_name": "write",
+                "tool_input": {"file_path": "src/example.ts", "content": content},
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('"decision": "block"', result.stdout)
+
+    def test_pre_tool_guard_allows_removal_edit(self) -> None:
+        key = "pass" + "word"
+        literal = "not-a-real-password-but-long"
+        old_content = key + ': "' + literal + '"\n'
+        result = self.run_hook(
+            "pre_tool_guard.py",
+            {
+                "hook_event_name": "PreToolUse",
+                "tool_name": "edit",
+                "tool_input": {
+                    "file_path": "src/example.ts",
+                    "old_string": old_content,
+                    "new_string": key + ': ""\n',
+                },
+            },
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_pre_tool_guard_still_blocks_shell_assignment(self) -> None:
+        command = "TO" + "KEN=not-a-real-token-value"
+        result = self.run_hook(
+            "pre_tool_guard.py",
+            {"hook_event_name": "PreToolUse", "tool_name": "exec", "tool_input": {"command": command}},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('"decision": "block"', result.stdout)
 
     def test_user_prompt_context_injects_deployment_reminder(self) -> None:
         result = self.run_hook("user_prompt_context.py", {"prompt": "please plan deployment on digitalocean"})

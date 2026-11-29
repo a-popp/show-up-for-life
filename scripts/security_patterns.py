@@ -15,7 +15,7 @@ from pathlib import Path
 class SecretPattern:
     name: str
     regex: re.Pattern[str]
-    secret_group: int = 0
+    secret_group: int | str = 0
 
 
 @dataclass(frozen=True)
@@ -78,12 +78,26 @@ SECRET_PATTERNS: tuple[SecretPattern, ...] = (
     SecretPattern(
         "generic-secret-assignment",
         _compile(
-            r"(?i)\b(?:password|passwd|secret|api[_-]?key|token|private[_-]?key|connection[_-]?string)"
-            r"\b\s*[:=]\s*[\"']?([^\s\"']{8,})"
+            r"(?i)\b(?:password|passwd|secret|api[_-]?key|token|private[_-]?key|connection[_-]?string)\b[\"']?"
+            r"\s*[:=]\s*(?P<quote>[\"'`])?(?P<value>[^\s\"'`]{8,})"
         ),
-        secret_group=1,
+        secret_group="value",
     ),
 )
+
+SOURCE_CODE_EXTENSIONS = {
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".mts",
+    ".cts",
+    ".mjs",
+    ".cjs",
+    ".py",
+    ".pyi",
+    ".ipynb",
+}
 
 HIGH_RISK_EXTENSIONS = {
     ".key",
@@ -113,12 +127,16 @@ ALLOWLIST_MARKER = "pragma: allowlist secret"
 
 
 def looks_like_placeholder(value: str) -> bool:
-    cleaned = value.strip().strip('"\'')
+    cleaned = value.strip().strip('"\'`')
     if not cleaned:
         return True
     if len(cleaned) < 8:
         return True
     return bool(PLACEHOLDER_RE.fullmatch(cleaned))
+
+
+def is_source_code_path(path: str | Path) -> bool:
+    return Path(path).suffix.lower() in SOURCE_CODE_EXTENSIONS
 
 
 def redact_line(line: str, pattern: SecretPattern) -> str:
@@ -140,6 +158,12 @@ def scan_text(text: str, path: str = "<text>") -> list[Finding]:
             if not match:
                 continue
             secret_value = match.group(pattern.secret_group) if pattern.secret_group else match.group(0)
+            if (
+                pattern.name == "generic-secret-assignment"
+                and is_source_code_path(path)
+                and not match.group("quote")
+            ):
+                continue
             if looks_like_placeholder(secret_value):
                 continue
             findings.append(

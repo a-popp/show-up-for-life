@@ -26,6 +26,14 @@ describe('product configuration', () => {
       thresholds: {
         minimumLeadTimeHours: 24,
       },
+      rateLimits: {
+        friendRequestsPerDay: 30,
+        friendCodeGenerationsPerDay: 10,
+        friendCodeRedemptionsPerHour: 10,
+        groupCreationsPerDay: 5,
+        groupInvitationsPerDay: 50,
+        joinRequestsPerDay: 20,
+      },
     });
   });
 
@@ -61,6 +69,14 @@ describe('product configuration', () => {
       },
       thresholds: {
         minimumLeadTimeHours: 12,
+      },
+      rateLimits: {
+        friendRequestsPerDay: 30,
+        friendCodeGenerationsPerDay: 10,
+        friendCodeRedemptionsPerHour: 10,
+        groupCreationsPerDay: 5,
+        groupInvitationsPerDay: 50,
+        joinRequestsPerDay: 20,
       },
     });
   });

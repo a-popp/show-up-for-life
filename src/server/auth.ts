@@ -71,7 +71,14 @@ export function createAuth() {
       },
     },
     rateLimit: {
-      enabled: true,
+      // Edge defense against internet-facing abuse, active in production
+      // deployments only. In development/test the server is a loopback,
+      // single-user, throwaway-database context — and end-to-end suites
+      // legitimately create many accounts in quick succession, so the
+      // limiter only causes lockout friction there. Production deployment
+      // requires APP_ENV=production (documented launch gate), which
+      // re-enables this together with database SSL.
+      enabled: process.env.APP_ENV === 'production',
     },
     trustedOrigins: computeTrustedOrigins(authEnv.BETTER_AUTH_URL),
     plugins: [

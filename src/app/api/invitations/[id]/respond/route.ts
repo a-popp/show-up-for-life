@@ -1,0 +1,43 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { getDatabase } from '@/server/db/client';
+import {
+  isSession,
+  parseJsonBody,
+  parseWith,
+  relationshipErrorResponse,
+  requireApiSession,
+  validationError,
+} from '@/server/relationships/http';
+import { respondToInvitation } from '@/server/relationships/groups';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const bodySchema = z.object({ accept: z.boolean() });
+
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const session = await requireApiSession();
+  if (!isSession(session)) {
+    return session;
+  }
+  const { id } = await params;
+  const body = await parseJsonBody(request);
+  if (body === null) {
+    return validationError('The request could not be read.');
+  }
+  const parsed = parseWith(bodySchema, body);
+  if ('error' in parsed) {
+    return parsed.error;
+  }
+  const { db } = getDatabase();
+  try {
+    await respondToInvitation(db, session.user.id, id, parsed.data.accept);
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return relationshipErrorResponse(error);
+  }
+}
