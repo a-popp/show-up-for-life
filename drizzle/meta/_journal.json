@@ -8,6 +8,13 @@
       "when": 1795813093626,
       "tag": "0000_lying_riptide",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795901881908,
+      "tag": "0001_magical_albert_cleary",
+      "breakpoints": true
     }
   ]
 }

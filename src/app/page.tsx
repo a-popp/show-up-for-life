@@ -13,15 +13,24 @@ export default function HomePage() {
         </h1>
         <p className="max-w-2xl text-lg text-slate-700">
           Show Up For Life is being built to help people plan in-person
-          gatherings without pressure. Accounts and event planning are not open
-          yet.
+          gatherings without pressure. You can create an account now; event
+          planning features are still being built.
         </p>
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-xl font-semibold">Current status</h2>
         <p className="mt-2 text-slate-700">
-          This early version is not open yet. Privacy, safety, accessibility,
-          and gathering features are still being built.
+          Accounts, email verification, multi-factor authentication, and data
+          export and deletion are available. Gathering features are still being
+          built.{' '}
+          <a href="/sign-up" className="underline underline-offset-4">
+            Create an account
+          </a>{' '}
+          or{' '}
+          <a href="/sign-in" className="underline underline-offset-4">
+            sign in
+          </a>
+          .
         </p>
       </div>
     </section>

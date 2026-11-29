@@ -5,7 +5,7 @@ This lightweight matrix connects `design.md` requirements to implementation and 
 | Requirement | Scope | Implementation status | Test/evidence | Notes |
 | --- | --- | --- | --- | --- |
 | Task 3 | Core application development | Not implemented | None | Includes accounts, events, groups, notifications, browser support |
-| 3.1 | Accounts, identity, profiles | Not implemented | None | Must align with Tasks 4/5 |
+| 3.1 | Accounts, identity, profiles | Implemented in local development | `src/server/auth.ts`; `src/server/account/sign-up.ts`; `tests/integration/account.test.ts`; `tests/e2e/auth.spec.ts` | Email+password, TOTP, passkeys-as-2FA, email verification, sessions; production email delivery deferred |
 | 3.2 | Plans and event types | Not implemented | None | Recurring, one-off planned, spontaneous |
 | 3.3 | Honest commitment | Not implemented | None | OD-1 resolved: firm-commitment model; workflow behavior still pending |
 | 3.4 | Considerate cancellation | Not implemented | None | No forced disclosure of private reasons |
@@ -18,12 +18,12 @@ This lightweight matrix connects `design.md` requirements to implementation and 
 | 3.11 | Location/proximity | Not implemented | None | No real-time/device location initially |
 | 3.12 | Filters/eligibility | Not implemented | None | Transparency and fairness requirements |
 | 3.13 | Minimum-attendance thresholds | Not implemented; timing configuration started | `src/server/config/product.ts`; `tests/unit/product-config.test.ts` | OD-5 resolved; 24-hour lead-time default is configurable; threshold behavior still pending |
-| Task 4 | Trust and safety | Not implemented | None | High-priority constraint |
-| Task 5 | Privacy/data protection | Not implemented | None | GDPR-inspired baseline; data rights |
+| Task 4 | Trust and safety | Foundation started | 18+ attestation in `tests/integration/account.test.ts`; verification non-guarantee copy on sign-up page | Attestation records exist; report/review workflows arrive with Phase 08 |
+| Task 5 | Privacy/data protection | Baseline implemented | `src/server/privacy/`; export/delete proven in `tests/integration/account.test.ts` and `tests/e2e/auth.spec.ts` | Consent records, JSON export, immediate deletion with audit anonymization, data-owner registry for later modules |
 | Task 6 | Reliability signals/fairness | Not implemented | None | Must avoid shaming/penalties |
 | Task 7 | Ethical design/wellbeing | Not implemented | None | High-priority constraint |
 | Task 8 | Accessibility/inclusion | Foundation started | `tests/component/app-shell.test.tsx`; `tests/e2e/accessibility.spec.ts` | WCAG 2.2 AA direction; product UX not yet implemented |
-| Task 9 | Security | Foundation started | `next.config.ts`; `tests/unit/security-headers.test.ts`; workspace scanner/CI audit | OWASP ASVS/SSDF-oriented; auth/product security controls still pending |
+| Task 9 | Security | Foundation plus auth hardening implemented | `tests/unit/rate-limit.test.ts`; Better Auth rate limiting, HIBP screening, session sign-out in `tests/e2e/auth.spec.ts` | Min-12 passwords, breach screening, origin checking, application-level rate limits on sensitive routes |
 | Task 10 | Technology/architecture | Foundation implemented | `src/server`; `docker-compose.yml`; `drizzle/0000_lying_riptide.sql`; `src/server/jobs`; `src/server/config/product.ts` | TypeScript modular monolith, PostgreSQL, explicit migrations, same-app worker entrypoint, typed product timing configuration |
 | Task 11 | Responsible AI (conditional) | Not implemented | None | No product AI without explicit approval |
 | Task 12 | Analytics/measurement | Not implemented | None | Privacy-preserving measurement required |

@@ -1,7 +1,15 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { SignOutButton } from '@/components/auth/sign-out-button';
+import { UnverifiedEmailBanner } from '@/components/auth/unverified-email-banner';
+import { getSession } from '@/server/auth-session';
 
-export function AppShell({ children }: { children: ReactNode }) {
+const linkClasses =
+  'inline-flex min-h-6 items-center rounded-sm px-2 py-1 text-slate-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900';
+
+export async function AppShell({ children }: { children: ReactNode }) {
+  const session = await getSession();
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-950">
       <a
@@ -22,16 +30,41 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav aria-label="Primary navigation">
             <ul className="flex items-center gap-4 text-sm">
               <li>
-                <Link
-                  className="inline-flex min-h-6 items-center rounded-sm px-2 py-1 text-slate-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-                  href="/"
-                >
+                <Link className={linkClasses} href="/">
                   Home
                 </Link>
               </li>
+              {session ? (
+                <>
+                  <li>
+                    <Link className={linkClasses} href="/account">
+                      Account
+                    </Link>
+                  </li>
+                  <li>
+                    <SignOutButton />
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <Link className={linkClasses} href="/sign-in">
+                      Sign in
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={linkClasses} href="/sign-up">
+                      Create account
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
         </div>
+        {session && !session.user.emailVerified ? (
+          <UnverifiedEmailBanner email={session.user.email} />
+        ) : null}
       </header>
       <main
         id="main-content"
@@ -41,8 +74,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto w-full max-w-5xl px-4 py-4 text-sm text-slate-600">
-          A privacy-respecting gathering coordination foundation.
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-slate-600">
+          <p>A privacy-respecting gathering coordination foundation.</p>
+          <Link href="/privacy" className="underline underline-offset-4">
+            Privacy notice
+          </Link>
         </div>
       </footer>
     </div>

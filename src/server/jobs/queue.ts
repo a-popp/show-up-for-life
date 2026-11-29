@@ -334,3 +334,10 @@ export async function markOutboxFailed(
     })
     .where(eq(outboxMessages.id, messageId));
 }
+
+export async function retryableOutboxToPending(db: Database): Promise<void> {
+  await db
+    .update(outboxMessages)
+    .set({ status: 'pending' })
+    .where(eq(outboxMessages.status, 'failed_retryable'));
+}

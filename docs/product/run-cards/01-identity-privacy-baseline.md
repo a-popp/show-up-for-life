@@ -1,6 +1,6 @@
 # Phase 01 — Identity, profile, and privacy baseline
 
-> **Status:** Not started<br>
+> **Status:** Implemented in local development (2025)<br>
 > **Depends on:** Phase 00<br>
 > **Release significance:** Private development alpha prerequisite
 
@@ -85,9 +85,44 @@ Before completion, run `/verify` and the repository validation suite appropriate
 
 ## Outstanding questions before implementation
 
-1. Should passkeys and TOTP both ship initially, or should one be primary and the other a fast-follow?
-2. What display identifier model should be used: unique username, non-unique display name, or both?
-3. What account deletion grace period, if any, should apply before irreversible deletion/anonymization?
+All resolved through the megaplan decisions recorded in the implementation record below: both TOTP and passkeys shipped (passkeys as a second factor only), non-unique display name, and immediate deletion without a grace period.
+
+## Implementation record
+
+### Decisions applied
+
+1. Email+password sign-in; both TOTP and passkeys ship, with passkeys offered as a second factor only (not passwordless).
+2. Non-unique display name, editable at any time; no legal-name requirement.
+3. Immediate account deletion with an export offer; no grace period, no retention leverage.
+4. Sign-in is allowed before email verification, with a persistent non-blocking banner and resend option.
+5. Baseline hardening: minimum 12-character passwords, Have I Been Pwned breach screening, Better Auth rate limiting, and application-level rate limiting on sensitive routes.
+6. Transactional email through the existing outbox table with a local dev-capture adapter and a `/dev/mailbox` viewer that is hard-blocked in production.
+7. Session checks in server components and route handlers rather than edge middleware.
+
+### What was built
+
+- Better Auth configuration with email+password, TOTP, passkey, and Have I Been Pwned plugins (`src/server/auth.ts`); migration `drizzle/0001_magical_albert_cleary.sql` adds `two_factor`, `passkey`, `user_profiles`, `age_attestations`, `consent_records`, and `audit_events`.
+- Orchestrated sign-up (`src/server/account/sign-up.ts`): credential creation, profile, 18+ attestation, privacy-notice consent, and audit event written atomically with compensating cleanup on failure.
+- Auth UI: sign-up, sign-in (including the TOTP challenge step), forgot/reset password, unverified-email banner, sign-out.
+- Account area: profile editing (display name, user-controlled time zone), security page (password change, TOTP enrollment with backup codes, passkey management, session revocation), privacy page (consent records, JSON export, self-service deletion).
+- Privacy architecture: data-owner registry (`src/server/privacy/registry.ts`) so later modules register export/delete behavior instead of retrofitting.
+- Email pipeline: outbox adapter, dev-capture mailer, verification and reset templates, worker processing.
+
+### Test evidence
+
+- `tests/unit/account-validation.test.ts`, `rate-limit.test.ts`, `email-templates.test.ts`, `privacy-registry.test.ts`, `dev-mailbox.test.ts`
+- `tests/integration/account.test.ts`: atomic sign-up writes, duplicate handling, verification outbox, export contents, deletion cascade and audit anonymization against real PostgreSQL
+- `tests/e2e/auth.spec.ts`: full lifecycle in a browser (sign up, verify via dev mailbox, update profile, sign out/in, export download, delete, post-deletion sign-in failure)
+- `tests/e2e/accessibility.spec.ts`: axe WCAG 2.x A/AA checks for the auth pages
+- TOTP enrollment and two-factor sign-in redirect verified manually against the live development server
+
+### Remaining manual steps and deferrals
+
+- Passkey registration must be validated once on a real device/browser before relying on it; WebAuthn ceremonies need authenticator hardware or a virtual authenticator.
+- Copy review (adult-only, verification non-guarantee, privacy notice) remains a user approval step before public beta.
+- Mailgun production integration remains deferred to the deployment phase; only local dev-capture delivery exists.
+- The age-assurance report/review workflow is foundation-only (attestation records exist); moderation workflows arrive with Phase 08.
+- Have I Been Pwned screening can be disabled for offline development with `HIBP_CHECK=disabled`; it is automatically disabled under test.
 
 ## Completion criteria
 

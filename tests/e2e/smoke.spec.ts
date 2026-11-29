@@ -11,7 +11,7 @@ test.describe('application smoke', () => {
       page.getByRole('link', { name: 'Skip to main content' }),
     ).toBeAttached();
     await expect(page.getByRole('main')).toContainText(
-      'Accounts and event planning are not open yet',
+      'You can create an account now',
     );
   });
 

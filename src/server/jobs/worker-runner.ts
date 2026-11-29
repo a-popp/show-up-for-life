@@ -37,12 +37,13 @@ export class JobWorker {
     this.pollIntervalMs = options.pollIntervalMs ?? 5_000;
   }
 
-  async start(): Promise<void> {
+  async start(afterBatch?: () => Promise<void>): Promise<void> {
     this.running = true;
 
     while (this.running) {
       try {
         const processed = await this.processOnce();
+        await afterBatch?.();
         if (processed === 0) {
           await this.waitForNextPoll();
         }
