@@ -63,7 +63,7 @@ No UI, error message, absence, count difference, or behavior may disclose that a
 | Blocking a current friend | The friendship ends immediately (blocking is the stronger state). Unblocking does not restore the friendship. |
 | Re-block after unblock | Independent action; no memory of prior blocks affects behavior. |
 
-## Event-attendance warning contract (Phase 03+, not yet implemented)
+## Event-attendance warning contract (implemented in Phase 03)
 
 Events do not exist yet. When they do, consuming modules **must** implement:
 
@@ -72,6 +72,20 @@ Events do not exist yet. When they do, consuming modules **must** implement:
 Rationale: attendance is a physical-world commitment, and the blocking user consented to the possibility of encountering anyone when they confirmed; but they deserve the information needed to make an informed decision about their own safety and comfort. Identity is never revealed because that would expose the blocked party's attendance — information the blocker is not entitled to.
 
 The enforcement primitive is `countBlockedAttendees` in `src/server/relationships/enforcement.ts`. Event modules must call it when rendering event detail pages and attendance state for a confirmed attendee, and surface the count-only warning when it returns a positive number.
+
+## How the six rules map onto events (Phase 03)
+
+| Rule | Event enforcement |
+| --- | --- |
+| 1. Contact pathways — no exceptions | Invitations require no block in either direction between inviter/invitee **and** no block between the invitee and any host/co-host (`assertInvitable` in `src/server/events/invitations.ts`). Failures are silent skips, indistinguishable per-user. Discovery filters blocked-host events (`src/server/events/discovery.ts`). |
+| 2. Peer invisibility | Plain attendees never see blocked peers in attendee lists (`listAttendees` in `src/server/events/queries.ts`). |
+| 3. Governance visibility | Hosts/co-hosts (including derived group governance) always see the full attendee list — the same exception as groups, because attendee removal is a governance action requiring accountability. |
+| 4. Silent prevention | Committing (`respondToEvent` yes / waitlist join) and join-request submission fail with the generic non-distinguishing error when a block exists with any host/co-host (`assertNoGovernanceBlock`). |
+| 5. Removal authority unaffected | Hosts can always remove attendees regardless of blocks (`removeAttendee`). |
+| 6. Nothing ever revealed | The count-only attendance warning is implemented exactly as specified: `getEventDetail` computes it via `countBlockedAttendees`, and the event detail page renders a count-only note visible only to the viewer. |
+
+The permission matrix itself (`docs/product/event-permissions.md`) is block-independent — blocks override it at the enforcement points above, never by altering the matrix.
+
 
 ## Implementation checklist for consuming modules
 

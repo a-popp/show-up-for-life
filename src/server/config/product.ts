@@ -22,6 +22,9 @@ const productConfigSchema = z
     PRODUCT_LIMIT_GROUP_CREATIONS_PER_DAY: positiveIntegerEnv(5),
     PRODUCT_LIMIT_GROUP_INVITATIONS_PER_DAY: positiveIntegerEnv(50),
     PRODUCT_LIMIT_JOIN_REQUESTS_PER_DAY: positiveIntegerEnv(20),
+    PRODUCT_LIMIT_EVENT_CREATIONS_PER_DAY: positiveIntegerEnv(10),
+    PRODUCT_LIMIT_EVENT_INVITATIONS_PER_DAY: positiveIntegerEnv(100),
+    PRODUCT_LIMIT_EVENT_JOIN_REQUESTS_PER_DAY: positiveIntegerEnv(20),
   })
   .superRefine((value, context) => {
     if (
@@ -85,6 +88,9 @@ const productConfigSchema = z
       groupCreationsPerDay: value.PRODUCT_LIMIT_GROUP_CREATIONS_PER_DAY,
       groupInvitationsPerDay: value.PRODUCT_LIMIT_GROUP_INVITATIONS_PER_DAY,
       joinRequestsPerDay: value.PRODUCT_LIMIT_JOIN_REQUESTS_PER_DAY,
+      eventCreationsPerDay: value.PRODUCT_LIMIT_EVENT_CREATIONS_PER_DAY,
+      eventInvitationsPerDay: value.PRODUCT_LIMIT_EVENT_INVITATIONS_PER_DAY,
+      eventJoinRequestsPerDay: value.PRODUCT_LIMIT_EVENT_JOIN_REQUESTS_PER_DAY,
     },
   }));
 

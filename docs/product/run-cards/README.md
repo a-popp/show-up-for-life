@@ -40,7 +40,7 @@ These run cards divide the design implementation into explicit, independently ga
 | 00 | [Application foundation](00-application-foundation.md) | None | Implemented; initial CI verification passed |
 | 01 | [Identity, profile, and privacy baseline](01-identity-privacy-baseline.md) | Phase 00 | Implemented in local development |
 | 02 | [Friendships, blocking, and groups](02-relationships-groups.md) | Phase 01 | Implemented in local development |
-| 03 | [Core event engine and one-off planned events](03-core-events.md) | Phases 01–02 | Not started |
+| 03 | [Core event engine and one-off planned events](03-core-events.md) | Phases 01–02 | Implemented |
 | 04 | [Preferences, eligibility, and notification delivery](04-preferences-notifications.md) | Phase 03 | Not started |
 | 05 | [Recurring events and minimum thresholds](05-recurring-events-thresholds.md) | Phase 04 | Not started |
 | 06 | [Availability, spontaneous events, and attendee discovery](06-availability-spontaneous-events.md) | Phases 04–05 | Not started |

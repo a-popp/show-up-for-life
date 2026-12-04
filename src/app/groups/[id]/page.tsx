@@ -12,6 +12,7 @@ import {
   listPendingInvitationsForGroup,
 } from '@/server/relationships/groups';
 import { RelationshipError } from '@/server/relationships/errors';
+import { listGroupEvents } from '@/server/events/group-events';
 import { GroupEditForm } from '@/components/relationships/group-edit-form';
 import { InviteFriendsPanel } from '@/components/relationships/invite-friends-panel';
 import { InviteLinksPanel } from '@/components/relationships/invite-links-panel';
@@ -58,6 +59,9 @@ export default async function GroupDetailPage({
   const { group, viewerRole, members, memberCount } = detail;
   const isActive = group.status === 'active';
   const isManager = viewerRole !== 'member';
+  const groupEvents = isActive
+    ? await listGroupEvents(db, group.id, session.user.id)
+    : [];
   const isOwner = viewerRole === 'owner';
 
   const [joinQueue, pendingInvitations, successor, friends] =
@@ -131,6 +135,47 @@ export default async function GroupDetailPage({
             createdAt: row.createdAt.toISOString(),
           }))}
         />
+      ) : null}
+
+      {isActive ? (
+        <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold">Group events</h2>
+            {isManager ? (
+              <Link
+                href="/events/new"
+                className="text-sm underline underline-offset-4"
+              >
+                Host an event
+              </Link>
+            ) : null}
+          </div>
+          {groupEvents.length === 0 ? (
+            <p className="text-sm text-slate-700">
+              No upcoming events for this group.
+            </p>
+          ) : (
+            <ul className="divide-y divide-slate-200">
+              {groupEvents.map((event) => (
+                <li key={event.id} className="py-3">
+                  <Link
+                    href={`/events/${event.id}`}
+                    className="font-medium underline-offset-4 hover:underline"
+                  >
+                    {event.title}
+                  </Link>
+                  <p className="text-sm text-slate-600">
+                    {new Intl.DateTimeFormat(undefined, {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                      timeZone: event.timeZone,
+                    }).format(event.startAt)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : null}
 
       <MemberList

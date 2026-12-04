@@ -4,6 +4,7 @@ import { SignOutButton } from '@/components/auth/sign-out-button';
 import { UnverifiedEmailBanner } from '@/components/auth/unverified-email-banner';
 import { getSession } from '@/server/auth-session';
 import { getDatabase } from '@/server/db/client';
+import { countUnreadNotifications } from '@/server/events/notifications';
 import { listPendingRequests } from '@/server/relationships/friends';
 import { listInvitationsForUser } from '@/server/relationships/groups';
 
@@ -17,14 +18,17 @@ export async function AppShell({ children }: { children: ReactNode }) {
   // invitations surface as nav counts — nothing is emailed this phase.
   let friendRequestCount = 0;
   let groupInvitationCount = 0;
+  let notificationCount = 0;
   if (session) {
     const { db } = getDatabase();
-    const [pendingRequests, invitations] = await Promise.all([
+    const [pendingRequests, invitations, unread] = await Promise.all([
       listPendingRequests(db, session.user.id),
       listInvitationsForUser(db, session.user.id),
+      countUnreadNotifications(db, session.user.id),
     ]);
     friendRequestCount = pendingRequests.incoming.length;
     groupInvitationCount = invitations.length;
+    notificationCount = unread;
   }
 
   return (
@@ -75,6 +79,24 @@ export async function AppShell({ children }: { children: ReactNode }) {
                           className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-slate-900 px-1.5 py-0.5 text-xs font-semibold text-white"
                         >
                           {groupInvitationCount}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={linkClasses} href="/events">
+                      Events
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className={linkClasses} href="/notifications">
+                      Notifications
+                      {notificationCount > 0 ? (
+                        <span
+                          aria-label={`${notificationCount} unread ${notificationCount === 1 ? 'notification' : 'notifications'}`}
+                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-slate-900 px-1.5 py-0.5 text-xs font-semibold text-white"
+                        >
+                          {notificationCount}
                         </span>
                       ) : null}
                     </Link>

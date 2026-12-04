@@ -9,6 +9,8 @@ export function TextField({
   autoComplete,
   inputMode,
   required = false,
+  min,
+  max,
   minLength,
   maxLength,
   hint,
@@ -21,6 +23,8 @@ export function TextField({
   autoComplete?: string;
   inputMode?: 'numeric' | 'text' | 'email' | 'tel' | 'url' | 'decimal';
   required?: boolean;
+  min?: number;
+  max?: number;
   minLength?: number;
   maxLength?: number;
   hint?: string;
@@ -53,6 +57,8 @@ export function TextField({
         autoComplete={autoComplete}
         inputMode={inputMode}
         required={required}
+        min={min}
+        max={max}
         minLength={minLength}
         maxLength={maxLength}
         defaultValue={defaultValue}

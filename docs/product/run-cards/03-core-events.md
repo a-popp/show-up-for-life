@@ -1,6 +1,6 @@
 # Phase 03 — Core event engine and one-off planned events
 
-> **Status:** Not started<br>
+> **Status:** Implemented<br>
 > **Depends on:** Phases 01–02<br>
 > **Release significance:** Private alpha possible for trusted test users only
 
@@ -91,7 +91,45 @@ Before completion, run `/verify` and the repository validation suite appropriate
 - Select initial event category taxonomy if categories are required in the first UI.
 - Run trusted-user exploratory testing if desired before proceeding.
 
-## Outstanding questions before implementation
+
+## Implementation record (Phase 03 complete)
+
+### Decisions made during planning
+
+1. **Event-instance model (VRChat-style).** Visibility is one enum of eight levels (`invite`, `invite_plus`, `friends`, `friends_plus`, `public`, `group`, `group_plus`, `group_public`); permission evaluation is pure functions over pre-fetched relationship facts — no permission flags in the schema. Authoritative statement: `docs/product/event-permissions.md`.
+2. **Co-hosts included in the first implementation** — designated directly by the host from committed attendees, no acceptance flow.
+3. **Full invitation power for attendees in plus variants** — invitations spread transitively along existing relationship edges. Inviter attribution is always visible (accountability).
+4. **Public events in scope** with a three-valued stranger join policy (`direct_rsvp` / `approval` / `closed`); schema-enforced coherence with the visibility level.
+5. **Invitation requires a contact pathway** — inviter and invitee must be friends or share a group. Total strangers cannot be invited; failures are indistinguishable.
+6. **Join-request approval creates an ordinary invitation** — there is no special "approved" fact; the permission matrix stays uniform.
+7. **Spot-holding: undecided holds nothing, ever.** Capacity counts hosts plus committed yeses only. The waitlist is the yes-queue and joining it is a firm commitment. Every yes vacancy promotes the FIFO head synchronously in the same transaction.
+8. **Waitlist joining post-cutoff follows `acceptsLateJoiners`; promotions do not** — promotion honors a pre-existing commitment.
+9. **`acceptsLateJoiners` defaults to false** — firm headcounts are the point for most events.
+10. **Rescheduling resets all responses** and bumps `responseResetVersion`; version-keyed jobs make stale cutoff/reminder jobs no-op.
+11. **Commitment conflicts are private warnings, never blocks** — overlapping yeses and waitlists are allowed; nothing about conflicts ever reaches hosts or other users (strict privacy invariant). Endtime-less events use an internal 3-hour overlap heuristic.
+12. **Succession mirrors groups exactly** — the host optionally designates a successor co-host; on account deletion a valid designee inherits, otherwise the event cancels neutrally. Group-sponsored events belong to the group.
+13. **Default cutoff: 24 hours before start** when the host does not choose one.
+14. **Initial category taxonomy:** socializing, food and drink, outdoors, games, sports, arts, music, learning, volunteering, wellness, other.
+15. **In-app notifications only** — a generic notifications table; email delivery remains deferred.
+
+### Agent-decided implementation details
+
+- Approval-power design: invitations are the single power-granting mechanism across the whole matrix.
+- `VENUE_TYPES` are descriptive (`public_venue`, `private_home`, `online`, `other`) — exact addresses stay optional by design.
+- The management plane verifies actor authority in the service layer (`assertEventGovernance` / `assertEventHost`), not in route handlers — the checks cannot be bypassed by future callers.
+
+### Test evidence
+
+- 18/18 permission-matrix truth-table unit tests (`tests/unit/event-permissions.test.ts`).
+- 19/19 integration tests against real PostgreSQL (`tests/integration/events.test.ts`): lifecycle, capacity/waitlist promotion, cutoff conversion, stale-version no-op, reschedule reset, block enforcement (silent invitation prevention, discovery filtering), approval flow, group events, succession both ways, and negative authorization regression tests (non-governance publish/edit/remove, co-host management boundaries, browser invitation power).
+- 2/2 E2E lifecycle tests including axe checks on `/events`, `/events/new`, `/events/discover`, `/notifications`, and the event detail page.
+
+### Deferrals carried forward
+
+- Email delivery of notifications (Phase 04).
+- Recurring events, spontaneous events, thresholds (later phases).
+
+## Outstanding questions before implementation (resolved — see implementation record)
 
 1. What is the initial event category/tag taxonomy?
 2. Are co-hosts required in the first implementation or deferrable?

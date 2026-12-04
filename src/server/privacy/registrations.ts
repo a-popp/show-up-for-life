@@ -102,3 +102,4 @@ registerDataOwner({
   },
 });
 import './relationship-registrations';
+import './event-registrations';

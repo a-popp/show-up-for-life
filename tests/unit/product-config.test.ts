@@ -28,6 +28,9 @@ describe('product configuration', () => {
       },
       rateLimits: {
         friendRequestsPerDay: 30,
+        eventCreationsPerDay: 10,
+        eventInvitationsPerDay: 100,
+        eventJoinRequestsPerDay: 20,
         friendCodeGenerationsPerDay: 10,
         friendCodeRedemptionsPerHour: 10,
         groupCreationsPerDay: 5,
@@ -72,6 +75,9 @@ describe('product configuration', () => {
       },
       rateLimits: {
         friendRequestsPerDay: 30,
+        eventCreationsPerDay: 10,
+        eventInvitationsPerDay: 100,
+        eventJoinRequestsPerDay: 20,
         friendCodeGenerationsPerDay: 10,
         friendCodeRedemptionsPerHour: 10,
         groupCreationsPerDay: 5,

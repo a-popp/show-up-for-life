@@ -8,7 +8,15 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   const ip = getRequestIp(request);
-  const rateLimit = checkRateLimit(`sign-up:${ip}`, 5, 10 * 60 * 1000);
+  // Edge defense against internet-facing abuse, active in production
+  // deployments only — the same gate as Better Auth's own limiter
+  // (see src/server/auth.ts). End-to-end suites legitimately create many
+  // accounts in quick succession against a throwaway database, so the
+  // limiter only causes lockout friction outside production.
+  const rateLimitEnabled = process.env.APP_ENV === 'production';
+  const rateLimit = rateLimitEnabled
+    ? checkRateLimit(`sign-up:${ip}`, 5, 10 * 60 * 1000)
+    : { allowed: true as const };
   if (!rateLimit.allowed) {
     return NextResponse.json(
       {

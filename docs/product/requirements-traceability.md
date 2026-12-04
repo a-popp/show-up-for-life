@@ -6,14 +6,14 @@ This lightweight matrix connects `design.md` requirements to implementation and 
 | --- | --- | --- | --- | --- |
 | Task 3 | Core application development | Not implemented | None | Includes accounts, events, groups, notifications, browser support |
 | 3.1 | Accounts, identity, profiles | Implemented in local development | `src/server/auth.ts`; `src/server/account/sign-up.ts`; `tests/integration/account.test.ts`; `tests/e2e/auth.spec.ts` | Email+password, TOTP, passkeys-as-2FA, email verification, sessions; production email delivery deferred |
-| 3.2 | Plans and event types | Not implemented | None | Recurring, one-off planned, spontaneous |
-| 3.3 | Honest commitment | Not implemented | None | OD-1 resolved: firm-commitment model; workflow behavior still pending |
+| 3.2 | Plans and event types | Partially implemented — one-off planned events complete; recurring and spontaneous deferred | `src/server/events/`; `src/server/db/schema/events.ts`; `tests/unit/event-permissions.test.ts` | Recurring/spontaneous remain for later phases |
+| 3.3 | Honest commitment | Implemented for one-off events | `src/server/events/responses.ts`; `src/server/events/cutoff.ts`; `tests/integration/events.test.ts` | Cutoff conversion, firm post-cutoff responses, reschedule reset, nonjudgmental withdrawal all covered by integration tests |
 | 3.4 | Considerate cancellation | Not implemented | None | No forced disclosure of private reasons |
 | 3.5 | Resilient gatherings | Not implemented | None | Flexible sizes, waitlists, thresholds |
 | 3.6 | Groups/community and friendship | Implemented in local development | `src/server/relationships/`; `tests/integration/relationships.test.ts`; `tests/e2e/relationships.spec.ts` | Mutual-only friendship via expiring codes, requests, and opt-in email discovery; three group visibility modes; roles, invitations, join requests, invite links, owner succession/archival |
 | 3.7 | Notifications/reminders | Not implemented | None | Configurable by event type and filters |
 | 3.8 | Browser support | Not implemented | None | Current major desktop/mobile browsers |
-| 3.9 | Event-type workflows | Not implemented; timing configuration started | `src/server/config/product.ts`; `tests/unit/product-config.test.ts` | Spontaneous response-window defaults/constraints are configurable; workflow behavior still pending |
+| 3.9 | Event-type workflows | One-off workflow implemented; spontaneous deferred | `src/server/events/`; `src/app/events/`; `tests/e2e/events.spec.ts` | Spontaneous response-window defaults remain configurable for the later phase |
 | 3.10 | Availability and visibility | Not implemented; timing configuration started | `src/server/config/product.ts`; `tests/unit/product-config.test.ts` | Spontaneous availability duration defaults are configurable; visibility behavior still pending and remains off by default |
 | 3.11 | Location/proximity | Not implemented | None | No real-time/device location initially |
 | 3.12 | Filters/eligibility | Not implemented | None | Transparency and fairness requirements |
