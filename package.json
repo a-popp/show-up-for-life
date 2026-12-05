@@ -29,7 +29,8 @@
     "db:logs": "docker compose --env-file .env.local logs -f postgres",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "auth:generate": "auth generate --adapter drizzle --dialect postgresql --config src/server/auth.cli.ts --output src/server/db/schema/auth.ts --yes && prettier --write src/server/db/schema/auth.ts"
+    "auth:generate": "auth generate --adapter drizzle --dialect postgresql --config src/server/auth.cli.ts --output src/server/db/schema/auth.ts --yes && prettier --write src/server/db/schema/auth.ts",
+    "snapshots": "node scripts/capture-pages.mjs"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.27",

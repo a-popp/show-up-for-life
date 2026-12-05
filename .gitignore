@@ -48,6 +48,7 @@ build/
 coverage/
 playwright-report/
 test-results/
+ui-snapshots/
 *.tsbuildinfo
 
 # Local data, logs, and OS/editor noise
