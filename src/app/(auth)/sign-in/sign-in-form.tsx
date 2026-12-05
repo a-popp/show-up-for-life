@@ -84,7 +84,11 @@ export function SignInForm() {
 
   if (step.name === 'totp') {
     return (
-      <form onSubmit={onSubmitTotp} className="space-y-5">
+      // Keys force React to remount the whole form subtree on a step
+      // change. Without them, positional reconciliation reuses the password
+      // input's DOM node for the code input — type flips password -> text
+      // and the just-typed password appears in plaintext.
+      <form key="totp" onSubmit={onSubmitTotp} className="space-y-5">
         <FormMessage error={error} />
         <p className="text-slate-700">
           This account has two-factor authentication. Enter the 6-digit code
@@ -106,7 +110,11 @@ export function SignInForm() {
   }
 
   return (
-    <form onSubmit={onSubmitCredentials} className="space-y-5">
+    <form
+      key="credentials"
+      onSubmit={onSubmitCredentials}
+      className="space-y-5"
+    >
       <FormMessage error={error} />
       <TextField
         label="Email address"
