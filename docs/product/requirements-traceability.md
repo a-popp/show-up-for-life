@@ -1,17 +1,17 @@
 # Requirements traceability
 
-This lightweight matrix connects `design.md` requirements to implementation and test evidence. Phases 00–02 established the application foundation, identity/privacy baseline, and relationships/groups baseline; event, notification, and location behavior remains unimplemented.
+This lightweight matrix connects `design.md` requirements to implementation and test evidence. Phases 00–03 established the application foundation, identity/privacy baseline, relationships/groups baseline, and one-off planned events; notification delivery, recurring/spontaneous events, and location behavior remain unimplemented.
 
 | Requirement | Scope | Implementation status | Test/evidence | Notes |
 | --- | --- | --- | --- | --- |
-| Task 3 | Core application development | Not implemented | None | Includes accounts, events, groups, notifications, browser support |
+| Task 3 | Core application development | Partially implemented — Phases 00–03 complete | `docs/product/run-cards/` | Accounts, one-off events, groups implemented; notifications delivery, recurring/spontaneous events, browser-support matrix remain |
 | 3.1 | Accounts, identity, profiles | Implemented in local development | `src/server/auth.ts`; `src/server/account/sign-up.ts`; `tests/integration/account.test.ts`; `tests/e2e/auth.spec.ts` | Email+password, TOTP, passkeys-as-2FA, email verification, sessions; production email delivery deferred |
 | 3.2 | Plans and event types | Partially implemented — one-off planned events complete; recurring and spontaneous deferred | `src/server/events/`; `src/server/db/schema/events.ts`; `tests/unit/event-permissions.test.ts` | Recurring/spontaneous remain for later phases |
 | 3.3 | Honest commitment | Implemented for one-off events | `src/server/events/responses.ts`; `src/server/events/cutoff.ts`; `tests/integration/events.test.ts` | Cutoff conversion, firm post-cutoff responses, reschedule reset, nonjudgmental withdrawal all covered by integration tests |
-| 3.4 | Considerate cancellation | Not implemented | None | No forced disclosure of private reasons |
-| 3.5 | Resilient gatherings | Not implemented | None | Flexible sizes, waitlists, thresholds |
+| 3.4 | Considerate cancellation | Implemented for one-off events | `src/server/events/events.ts`; `tests/integration/events.test.ts` | Neutral cancellation releases attendees without forced disclosure of private reasons; host deletion without successor cancels neutrally |
+| 3.5 | Resilient gatherings | Partially implemented — waitlists and capacity for one-off events; thresholds deferred | `src/server/events/responses.ts`; `tests/integration/events.test.ts` | Optional capacity with synchronous waitlist promotion on withdrawal; minimum-attendance thresholds remain for Phase 05 |
 | 3.6 | Groups/community and friendship | Implemented in local development | `src/server/relationships/`; `tests/integration/relationships.test.ts`; `tests/e2e/relationships.spec.ts` | Mutual-only friendship via expiring codes, requests, and opt-in email discovery; three group visibility modes; roles, invitations, join requests, invite links, owner succession/archival |
-| 3.7 | Notifications/reminders | Not implemented | None | Configurable by event type and filters |
+| 3.7 | Notifications/reminders | Partially implemented — in-app event lifecycle notifications; delivery and preferences deferred | `src/server/events/notifications.ts`; `src/app/notifications/`; `tests/integration/events.test.ts` | Fact-only in-app records written for event lifecycle; scheduled reminders, delivery channels, and per-user preferences arrive with Phase 04 |
 | 3.8 | Browser support | Not implemented | None | Current major desktop/mobile browsers |
 | 3.9 | Event-type workflows | One-off workflow implemented; spontaneous deferred | `src/server/events/`; `src/app/events/`; `tests/e2e/events.spec.ts` | Spontaneous response-window defaults remain configurable for the later phase |
 | 3.10 | Availability and visibility | Not implemented; timing configuration started | `src/server/config/product.ts`; `tests/unit/product-config.test.ts` | Spontaneous availability duration defaults are configurable; visibility behavior still pending and remains off by default |
