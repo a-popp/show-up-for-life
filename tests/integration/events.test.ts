@@ -55,7 +55,7 @@ async function createUser(displayName: string): Promise<string> {
     },
     testHeaders(),
   );
-  if (!result.ok) {
+  if (!result.ok || !result.userId) {
     throw new Error('sign-up failed in test setup');
   }
   createdUserIds.push(result.userId);

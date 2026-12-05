@@ -24,23 +24,40 @@ test.describe('account lifecycle', () => {
     await page.getByRole('checkbox', { name: /privacy notice/ }).check();
     await page.getByRole('button', { name: 'Create account' }).click();
 
+    // --- sign-up does not create a session: verification comes first ---
+    await expect(
+      page.getByText(/verification link is on its way/i),
+    ).toBeVisible({ timeout: 10_000 });
+
+    // --- password sign-in is blocked until the email is verified ---
+    await page.goto('/sign-in');
+    await page.getByLabel(/^Email address/).fill(email);
+    await page.getByLabel(/^Password/).fill(passphrase);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page.getByText(/still needs verification/i)).toBeVisible({
+      timeout: 10_000,
+    });
+
+    // --- verify email through the dev mailbox; auto-signs-in ---
+    const verifyLink = page
+      .locator(`li:has-text("${email}") a[href*="verify-email"]`)
+      .first();
+    await expect(async () => {
+      await page.goto('/dev/mailbox');
+      await expect(verifyLink).toBeAttached();
+    }).toPass({ timeout: 15_000, intervals: [500, 1_000, 2_000] });
+    const href = await verifyLink.getAttribute('href');
+    expect(href).toBeTruthy();
+    // Same localhost-vs-127.0.0.1 host rewrite as the shared sign-up
+    // helpers: the session cookie must land on the host the test drives.
+    const verifyUrl = new URL(href as string);
+    verifyUrl.hostname = '127.0.0.1';
+    await page.goto(verifyUrl.toString());
+
     await expect(page).toHaveURL(/\/account/);
     await expect(
       page.getByRole('heading', { name: 'Your account' }),
     ).toBeVisible();
-
-    // --- unverified banner is visible before verification ---
-    await expect(page.getByText(/not verified yet/i).first()).toBeVisible();
-
-    // --- verify email through the dev mailbox ---
-    await page.goto('/dev/mailbox');
-    const verifyLink = page
-      .locator(`li:has-text("${email}") a[href*="verify-email"]`)
-      .first();
-    await expect(verifyLink).toBeAttached({ timeout: 10_000 });
-    const href = await verifyLink.getAttribute('href');
-    expect(href).toBeTruthy();
-    await page.goto(href as string);
 
     // --- profile update ---
     await page.goto('/account/profile');
@@ -59,7 +76,7 @@ test.describe('account lifecycle', () => {
     await page.goto('/sign-in');
     await page.getByLabel(/^Email address/).fill(email);
     await page.getByLabel(/^Password/).fill(passphrase);
-    await page.getByRole('button', { name: /sign in/i }).click();
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(page).toHaveURL(/\/account/);
     await expect(page.getByText('E2E Renamed').first()).toBeVisible();
 
@@ -93,7 +110,7 @@ test.describe('account lifecycle', () => {
     await page.goto('/sign-in');
     await page.getByLabel(/^Email address/).fill(email);
     await page.getByLabel(/^Password/).fill(passphrase);
-    await page.getByRole('button', { name: /sign in/i }).click();
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(page.getByText(/did not match an account/i)).toBeVisible({
       timeout: 10_000,
     });

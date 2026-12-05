@@ -1,5 +1,7 @@
 export type TransactionalEmailType =
-  'email.verification' | 'email.password_reset';
+  | 'email.verification'
+  | 'email.password_reset'
+  | 'email.existing_account_signup';
 
 export type TransactionalEmailPayload = {
   to: string;

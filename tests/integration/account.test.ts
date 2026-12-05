@@ -64,24 +64,28 @@ describeWithDatabase('account orchestration', () => {
     if (!result.ok) {
       return;
     }
+    // A genuine creation always resolves to the real user id; null is
+    // reserved for non-enumerating duplicate responses.
+    expect(result.userId).not.toBeNull();
+    const userId = result.userId as string;
 
     const { db } = getDatabase();
     const profiles = await db
       .select()
       .from(userProfiles)
-      .where(eq(userProfiles.userId, result.userId));
+      .where(eq(userProfiles.userId, userId));
     const attestations = await db
       .select()
       .from(ageAttestations)
-      .where(eq(ageAttestations.userId, result.userId));
+      .where(eq(ageAttestations.userId, userId));
     const consents = await db
       .select()
       .from(consentRecords)
-      .where(eq(consentRecords.userId, result.userId));
+      .where(eq(consentRecords.userId, userId));
     const audits = await db
       .select()
       .from(auditEvents)
-      .where(eq(auditEvents.userId, result.userId));
+      .where(eq(auditEvents.userId, userId));
 
     expect(profiles).toHaveLength(1);
     expect(attestations).toHaveLength(1);
@@ -89,7 +93,8 @@ describeWithDatabase('account orchestration', () => {
     expect(consents).toHaveLength(1);
     expect(consents[0]?.consentType).toBe('privacy_notice');
     expect(audits.map((event) => event.eventType)).toContain('account.created');
-    expect(result.responseHeaders.getSetCookie().length).toBeGreaterThan(0);
+    // Sign-up no longer creates a session: verification is required first.
+    expect(result.responseHeaders.getSetCookie()).toHaveLength(0);
   });
 
   it('rejects invalid input before touching the database', async () => {
@@ -103,18 +108,84 @@ describeWithDatabase('account orchestration', () => {
     }
   });
 
-  it('rejects a duplicate email with a helpful message', async () => {
+  it('answers duplicate sign-up with an indistinguishable success and no side effects', async () => {
     const email = uniqueEmail();
     createdEmails.push(email);
 
     const first = await orchestrateSignUp(validInput(email), testHeaders());
     expect(first.ok).toBe(true);
+    if (!first.ok) {
+      return;
+    }
 
     const second = await orchestrateSignUp(validInput(email), testHeaders());
-    expect(second.ok).toBe(false);
+    // Outwardly identical: same success shape, no error, no signal.
+    expect(second.ok).toBe(true);
     if (!second.ok) {
-      expect(second.message).toContain('already exists');
+      return;
     }
+    expect(second.userId).toBeNull();
+
+    // No duplicate side records for the real user.
+    const { db } = getDatabase();
+    const userId = first.userId as string;
+    const profiles = await db
+      .select()
+      .from(userProfiles)
+      .where(eq(userProfiles.userId, userId));
+    const consents = await db
+      .select()
+      .from(consentRecords)
+      .where(eq(consentRecords.userId, userId));
+    expect(profiles).toHaveLength(1);
+    expect(consents).toHaveLength(1);
+
+    // The account owner is notified through the outbox.
+    const { outboxMessages } = await import('@/server/db/schema');
+    const rows = await db
+      .select()
+      .from(outboxMessages)
+      .where(eq(outboxMessages.type, 'email.existing_account_signup'));
+    const notifications = rows.filter(
+      (row) => (row.payload as { to?: string }).to === email,
+    );
+    expect(notifications.length).toBeGreaterThan(0);
+  });
+
+  it('blocks password sign-in until the email is verified', async () => {
+    const email = uniqueEmail();
+    createdEmails.push(email);
+
+    const result = await orchestrateSignUp(validInput(email), testHeaders());
+    expect(result.ok).toBe(true);
+
+    const { getAuth } = await import('@/server/auth');
+    const auth = getAuth();
+    let error: unknown = null;
+    try {
+      await auth.api.signInEmail({
+        body: { email, password: 'test passphrase 42' },
+        headers: testHeaders(),
+      });
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toMatchObject({
+      status: 'FORBIDDEN',
+      body: expect.objectContaining({ code: 'EMAIL_NOT_VERIFIED' }),
+    });
+
+    // sendOnSignIn queued a fresh verification email for the owner.
+    const { db } = getDatabase();
+    const { outboxMessages } = await import('@/server/db/schema');
+    const rows = await db
+      .select()
+      .from(outboxMessages)
+      .where(eq(outboxMessages.type, 'email.verification'));
+    const matching = rows.filter(
+      (row) => (row.payload as { to?: string }).to === email,
+    );
+    expect(matching.length).toBeGreaterThan(0);
   });
 
   it('enqueues a verification email in the outbox', async () => {
@@ -149,7 +220,7 @@ describeWithDatabase('account orchestration', () => {
     if (!result.ok) {
       return;
     }
-    const userId = result.userId;
+    const userId = result.userId as string;
 
     const exported = await exportUserData(userId);
     expect(exported.exportVersion).toBe(1);

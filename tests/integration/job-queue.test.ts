@@ -62,7 +62,11 @@ describeWithDatabase('job and outbox primitives', () => {
       runAt: new Date(),
     });
 
-    const claimed = await claimJobs(requireClient().db, workerId, 10);
+    // Claim batch is deliberately generous: the shared test database
+    // accumulates legitimate pending jobs (event reminders and cutoffs
+    // from other test files and e2e runs), so a small batch ordered by
+    // run_at would crowd this job out. Same pattern as the outbox test.
+    const claimed = await claimJobs(requireClient().db, workerId, 500);
     const job = claimed.find((candidate) => candidate.id === enqueued.job.id);
 
     expect(job).toBeDefined();
@@ -88,7 +92,8 @@ describeWithDatabase('job and outbox primitives', () => {
       maxAttempts: 1,
     });
 
-    const claimed = await claimJobs(requireClient().db, workerId, 10);
+    // Same generous-batch rationale as the claim test above.
+    const claimed = await claimJobs(requireClient().db, workerId, 500);
     const job = claimed.find((candidate) => candidate.id === enqueued.job.id);
     expect(job).toBeDefined();
 

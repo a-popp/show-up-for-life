@@ -15,7 +15,7 @@ import {
 } from '@/server/validation/account';
 
 export type SignUpResult =
-  | { ok: true; userId: string; responseHeaders: Headers }
+  | { ok: true; userId: string | null; responseHeaders: Headers }
   | { ok: false; status: number; message: string };
 
 /**
@@ -23,6 +23,13 @@ export type SignUpResult =
  * Auth and then writes the profile, age attestation, consent record, and
  * audit event in one transaction. If the side writes fail, the just-created
  * user row is deleted as compensation so no unattested account remains.
+ *
+ * Enumeration hardening: with `requireEmailVerification` enabled, Better
+ * Auth answers duplicate sign-ups with a synthetic user object instead of
+ * an error. That synthetic id must never be trusted — reality comes from
+ * the database. A response whose user id matches the real row is a genuine
+ * creation and gets side records; anything else is a duplicate and returns
+ * the identical outward success with `userId: null` and no side effects.
  */
 export async function orchestrateSignUp(
   input: unknown,
@@ -41,7 +48,7 @@ export async function orchestrateSignUp(
   let signUpResponse: Response;
   try {
     signUpResponse = await auth.api.signUpEmail({
-      body: { email, password, name: displayName },
+      body: { email, password, name: displayName, callbackURL: '/account' },
       headers,
       asResponse: true,
     });
@@ -62,10 +69,7 @@ export async function orchestrateSignUp(
         code?: string;
         message?: string;
       };
-      if (body.code?.startsWith('USER_ALREADY_EXISTS')) {
-        message =
-          'An account with this email address already exists. Try signing in instead.';
-      } else if (
+      if (
         typeof body.message === 'string' &&
         body.message.toLowerCase().includes('compromised')
       ) {
@@ -78,26 +82,46 @@ export async function orchestrateSignUp(
     return { ok: false, status: signUpResponse.status, message };
   }
 
-  let userId: string | undefined;
+  let returnedUserId: string | undefined;
   try {
     const body = (await signUpResponse.clone().json()) as {
       user?: { id?: string };
     };
-    userId = body.user?.id;
+    returnedUserId = body.user?.id;
   } catch {
-    userId = undefined;
+    returnedUserId = undefined;
   }
 
-  if (!userId) {
+  const { db } = getDatabase();
+  // Better Auth lowercases account emails; match that canonical form here.
+  const existingRows = await db
+    .select()
+    .from(user)
+    .where(eq(user.email, email.trim().toLowerCase()))
+    .limit(1);
+  const realUser = existingRows[0];
+
+  if (!realUser) {
     return {
       ok: false,
       status: 500,
       message:
-        'The account was created but its details could not be read. Please try signing in.',
+        'The account could not be created. Please check the details and try again.',
     };
   }
 
-  const { db } = getDatabase();
+  if (!returnedUserId || realUser.id !== returnedUserId) {
+    // Duplicate sign-up: Better Auth already answered with a synthetic
+    // user and notified the real account owner. Return the same outward
+    // success as a genuine creation — no side records, no signal.
+    return {
+      ok: true,
+      userId: null,
+      responseHeaders: signUpResponse.headers,
+    };
+  }
+
+  const userId = realUser.id;
   try {
     await db.transaction(async (tx) => {
       await tx.insert(userProfiles).values({ userId });

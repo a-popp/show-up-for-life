@@ -57,18 +57,48 @@ async function signUp(page, viewportTag) {
   await page.getByRole('checkbox', { name: /privacy notice/ }).check();
 
   // Dev-mode hydration race: the first click can land before hydration.
-  // Retry the click until the navigation actually happens (same pattern
-  // as the e2e specs' clickUntil guard).
+  // Retry the click until the check-your-email state appears (same
+  // pattern as the e2e specs' clickUntil guard). Sign-up no longer
+  // creates a session — verification is required first.
+  let submitted = false;
   for (let attempt = 0; attempt < 6; attempt += 1) {
     await page.getByRole('button', { name: 'Create account' }).click();
     try {
-      await page.waitForURL(/\/account/, { timeout: 4_000 });
-      return;
+      await page
+        .getByText(/verification link is on its way/i)
+        .waitFor({ timeout: 4_000 });
+      submitted = true;
+      break;
     } catch {
-      // navigation did not happen yet — retry the click
+      // success state did not appear yet — retry the click
     }
   }
-  throw new Error('sign-up navigation did not happen after retries');
+  if (!submitted) {
+    throw new Error('sign-up success state did not appear after retries');
+  }
+
+  // Verify through the dev mailbox; verification auto-signs-in.
+  const verifyLink = page
+    .locator(`li:has-text("${email}") a[href*="verify-email"]`)
+    .first();
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    await page.goto('/dev/mailbox');
+    if ((await verifyLink.count()) > 0) {
+      break;
+    }
+    await page.waitForTimeout(1_000);
+  }
+  const href = await verifyLink.getAttribute('href');
+  if (!href) {
+    throw new Error('verification email did not appear in the dev mailbox');
+  }
+  // The verification link is absolute on the auth base URL host
+  // (localhost); rewrite it so the session cookie lands on the host this
+  // script drives (127.0.0.1 by default).
+  const verifyUrl = new URL(href);
+  verifyUrl.hostname = new URL(baseURL).hostname;
+  await page.goto(verifyUrl.toString());
+  await page.waitForURL(/\/account/, { timeout: 10_000 });
 }
 
 async function main() {

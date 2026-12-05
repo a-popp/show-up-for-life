@@ -13,6 +13,7 @@ const payloadSchema = z.object({
 export const EMAIL_OUTBOX_TYPES: readonly TransactionalEmailType[] = [
   'email.verification',
   'email.password_reset',
+  'email.existing_account_signup',
 ];
 
 export const emailOutboxHandler: OutboxHandler = async (message) => {

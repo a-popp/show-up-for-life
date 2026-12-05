@@ -40,6 +40,7 @@ export async function listDevMailboxMessages(
       inArray(outboxMessages.type, [
         'email.verification',
         'email.password_reset',
+        'email.existing_account_signup',
       ]),
     )
     .orderBy(desc(outboxMessages.createdAt))

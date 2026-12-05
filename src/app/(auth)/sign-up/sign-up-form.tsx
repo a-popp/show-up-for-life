@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { CheckboxField } from '@/components/forms/checkbox-field';
 import { FormMessage } from '@/components/forms/form-message';
@@ -9,9 +8,9 @@ import { TextField } from '@/components/forms/text-field';
 import { Button } from '@/components/ui/button';
 
 export function SignUpForm() {
-  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,14 +49,35 @@ export function SignUpForm() {
         return;
       }
 
-      router.push('/account');
-      router.refresh();
+      setSubmitted(true);
     } catch {
       setError(
         'Something went wrong. Please check your connection and try again.',
       );
       setPending(false);
     }
+  }
+
+  if (submitted) {
+    return (
+      <div
+        role="status"
+        className="space-y-4 rounded-md border border-success-ink/30 bg-success-bg p-5 text-success-ink"
+      >
+        <h2 className="text-lg font-semibold">Check your email</h2>
+        <p className="text-sm">
+          If this address can be used for a Show Up For Life account, a
+          verification link is on its way. Open the link within one hour to
+          verify your email and continue.
+        </p>
+        <p className="text-sm">
+          Already verified?{' '}
+          <Link href="/sign-in" className="underline underline-offset-4">
+            Sign in
+          </Link>
+        </p>
+      </div>
+    );
   }
 
   return (

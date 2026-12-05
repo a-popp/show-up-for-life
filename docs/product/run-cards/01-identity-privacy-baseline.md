@@ -91,7 +91,7 @@ All resolved through the megaplan decisions recorded in the implementation recor
 
 ### Decisions applied
 
-1. Email+password sign-in; both TOTP and passkeys ship, with passkeys offered as a second factor only (not passwordless).
+1. Email+password sign-in; both TOTP and passkeys ship, with passkeys offered as a second factor only (not passwordless). **Superseded 2026-12-05:** passkeys are now primary credentials satisfying MFA when user-verified, with password+TOTP as the documented fallback — see the authentication policy row in `docs/product/open-decisions.md`. The same change enforced verified email before access; if that enforcement is ever deployed after real users exist, pre-existing unverified sessions must be revoked or expired as part of the rollout, because sign-in enforcement alone does not invalidate already-issued cookies.
 2. Non-unique display name, editable at any time; no legal-name requirement.
 3. Immediate account deletion with an export offer; no grace period, no retention leverage.
 4. Sign-in is allowed before email verification, with a persistent non-blocking banner and resend option.

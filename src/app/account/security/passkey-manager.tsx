@@ -48,7 +48,7 @@ export function PasskeyManager({
         return;
       }
       setStatus(
-        'Passkey registered. It can be used as a second factor for this account.',
+        'Passkey registered. You can now use it to sign in without a password.',
       );
       await refresh();
       setPending(false);
@@ -82,8 +82,9 @@ export function PasskeyManager({
     <div className="space-y-4">
       <FormMessage error={error} success={status} />
       <p className="text-sm text-slate-700">
-        Passkeys use your device unlock method (like a fingerprint, face, or
-        PIN) as a second factor for this account.
+        Passkeys let you sign in with your device unlock method — like a
+        fingerprint, face, or PIN — instead of a password. They are resistant to
+        phishing because they only work on this service.
       </p>
       {passkeys === null ? (
         <p className="text-sm text-slate-600">Loading…</p>

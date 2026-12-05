@@ -27,6 +27,29 @@ async function signUp(page: Page, email: string, displayName: string) {
     .check();
   await page.getByRole('checkbox', { name: /privacy notice/ }).check();
   await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByText(/verification link is on its way/i)).toBeVisible({
+    timeout: 10_000,
+  });
+
+  // Sign-up no longer creates a session: verify through the dev mailbox.
+  // The mailbox page is a server-rendered snapshot, so reload until the
+  // outbox write becomes visible. Verification auto-signs-in.
+  const verifyLink = page
+    .locator(`li:has-text("${email}") a[href*="verify-email"]`)
+    .first();
+  await expect(async () => {
+    await page.goto('/dev/mailbox');
+    await expect(verifyLink).toBeAttached();
+  }).toPass({ timeout: 15_000, intervals: [500, 1_000, 2_000] });
+  const href = await verifyLink.getAttribute('href');
+  expect(href).toBeTruthy();
+  // The verification link is absolute on the auth base URL host
+  // (localhost), while the suite drives the app on 127.0.0.1. Rewrite the
+  // host so the auto-sign-in session cookie lands on the same host the
+  // rest of the test uses.
+  const verifyUrl = new URL(href as string);
+  verifyUrl.hostname = '127.0.0.1';
+  await page.goto(verifyUrl.toString());
   await expect(page).toHaveURL(/\/account/);
 }
 
