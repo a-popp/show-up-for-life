@@ -30,7 +30,7 @@ export function UnverifiedEmailBanner({ email }: { email: string }) {
   return (
     <div
       role="status"
-      className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+      className="border-b border-warning-ink/20 bg-warning-bg px-4 py-3 text-sm text-warning-ink"
     >
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2">
         <p>
@@ -41,7 +41,7 @@ export function UnverifiedEmailBanner({ email }: { email: string }) {
           type="button"
           onClick={onResend}
           disabled={pending}
-          className="inline-flex min-h-11 items-center rounded-md px-2 font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-50"
+          className="inline-flex min-h-11 items-center rounded-md px-2 font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
         >
           {pending ? 'Sending…' : 'Resend verification email'}
         </button>

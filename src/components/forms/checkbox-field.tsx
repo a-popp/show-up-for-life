@@ -21,9 +21,9 @@ export function CheckboxField({
         type="checkbox"
         required={required}
         value="true"
-        className="mt-1 h-5 w-5 rounded border-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+        className="mt-1 h-5 w-5 rounded border-line accent-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
-      <label htmlFor={id} className="text-sm text-slate-900">
+      <label htmlFor={id} className="text-sm text-ink">
         {children}
       </label>
     </div>

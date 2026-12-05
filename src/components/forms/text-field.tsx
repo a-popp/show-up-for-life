@@ -36,17 +36,17 @@ export function TextField({
 
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium text-slate-900">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
         {required ? (
-          <span className="text-red-700" aria-hidden="true">
+          <span className="text-error-ink" aria-hidden="true">
             {' '}
             *
           </span>
         ) : null}
       </label>
       {hint ? (
-        <p id={hintId} className="text-sm text-slate-600">
+        <p id={hintId} className="text-sm text-ink-soft">
           {hint}
         </p>
       ) : null}
@@ -64,7 +64,7 @@ export function TextField({
         defaultValue={defaultValue}
         disabled={disabled}
         aria-describedby={hintId}
-        className="block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:bg-slate-100"
+        className="block min-h-11 w-full rounded-md border border-line bg-surface px-3 py-2 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-surface-muted"
       />
     </div>
   );

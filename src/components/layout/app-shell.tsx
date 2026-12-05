@@ -9,7 +9,7 @@ import { listPendingRequests } from '@/server/relationships/friends';
 import { listInvitationsForUser } from '@/server/relationships/groups';
 
 const linkClasses =
-  'inline-flex min-h-6 items-center rounded-sm px-2 py-1 text-slate-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900';
+  'inline-flex min-h-6 items-center rounded-sm px-2 py-1 text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export async function AppShell({ children }: { children: ReactNode }) {
   const session = await getSession();
@@ -32,24 +32,24 @@ export async function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-950">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg"
       >
         Skip to main content
       </a>
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4">
           <Link
             href="/"
-            className="text-lg font-semibold"
+            className="whitespace-nowrap text-lg font-semibold"
             aria-label="Show Up For Life home"
           >
             Show Up For Life
           </Link>
           <nav aria-label="Primary navigation">
-            <ul className="flex items-center gap-4 text-sm">
+            <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm">
               <li>
                 <Link className={linkClasses} href="/">
                   Home
@@ -63,7 +63,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
                       {friendRequestCount > 0 ? (
                         <span
                           aria-label={`${friendRequestCount} pending friend ${friendRequestCount === 1 ? 'request' : 'requests'}`}
-                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-slate-900 px-1.5 py-0.5 text-xs font-semibold text-white"
+                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-ink"
                         >
                           {friendRequestCount}
                         </span>
@@ -76,7 +76,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
                       {groupInvitationCount > 0 ? (
                         <span
                           aria-label={`${groupInvitationCount} pending group ${groupInvitationCount === 1 ? 'invitation' : 'invitations'}`}
-                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-slate-900 px-1.5 py-0.5 text-xs font-semibold text-white"
+                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-ink"
                         >
                           {groupInvitationCount}
                         </span>
@@ -94,7 +94,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
                       {notificationCount > 0 ? (
                         <span
                           aria-label={`${notificationCount} unread ${notificationCount === 1 ? 'notification' : 'notifications'}`}
-                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-slate-900 px-1.5 py-0.5 text-xs font-semibold text-white"
+                          className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-ink"
                         >
                           {notificationCount}
                         </span>
@@ -138,8 +138,8 @@ export async function AppShell({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-slate-600">
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-ink-soft">
           <p>A privacy-respecting gathering coordination foundation.</p>
           <Link href="/privacy" className="underline underline-offset-4">
             Privacy notice

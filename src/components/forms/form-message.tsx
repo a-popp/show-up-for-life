@@ -26,10 +26,10 @@ export function FormMessage({
       ref={ref}
       tabIndex={-1}
       role={error ? 'alert' : 'status'}
-      className={`rounded-md border p-4 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
+      className={`rounded-md border p-4 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         error
-          ? 'border-red-300 bg-red-50 text-red-900'
-          : 'border-green-300 bg-green-50 text-green-900'
+          ? 'border-error-ink/30 bg-error-bg text-error-ink'
+          : 'border-success-ink/30 bg-success-bg text-success-ink'
       }`}
     >
       {error ?? success}
