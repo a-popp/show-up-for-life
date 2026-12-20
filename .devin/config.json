@@ -69,13 +69,34 @@
       "Exec(rm -rf)",
       "Exec(sudo)",
       "mcp__github__delete_repository",
-      "mcp__github-mcp-server__delete_repository"
+      "mcp__github-mcp-server__delete_repository",
+      "Read(**/.secrets/**)",
+      "Write(**/.secrets/**)",
+      "Read(**/.devin/config.local.json)",
+      "Write(**/.devin/config.local.json)",
+      "Read(**/.devin/mcp_config.local.json)",
+      "Write(**/.devin/mcp_config.local.json)",
+      "Read(.mcp.json)",
+      "Write(.mcp.json)",
+      "Read(.mcp.json.bak)",
+      "Write(.mcp.json.bak)",
+      "Exec(git push --force)",
+      "Exec(git push -f)",
+      "Exec(git reset --hard)",
+      "Exec(git clean -f)",
+      "Exec(terraform destroy)",
+      "Exec(tofu destroy)",
+      "Exec(kubectl delete)",
+      "Exec(format)",
+      "Exec(diskpart)"
     ],
     "ask": [
       "exec",
       "Write(.devin/**)",
       "Write(.github/**)",
-      "mcp__*"
+      "mcp__*",
+      "Write(AGENTS.md)",
+      "Write(AGENTS.local.md)"
     ]
   },
   "read_config_from": {

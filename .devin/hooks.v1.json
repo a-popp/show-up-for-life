@@ -7,6 +7,12 @@
           "type": "command",
           "command": "python scripts/devin/pre_tool_guard.py",
           "timeout": 10
+        },
+        {
+          "type": "command",
+          "command": "python .devin/hooks/pre_tool_guard.py",
+          "timeout": 10,
+          "fail_closed": true
         }
       ]
     }
