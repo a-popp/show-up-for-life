@@ -15,6 +15,17 @@
           "fail_closed": true
         }
       ]
+    },
+    {
+      "matcher": "^mcp__.*$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python .devin/hooks/pre_tool_guard.py",
+          "timeout": 10,
+          "fail_closed": true
+        }
+      ]
     }
   ],
   "SessionStart": [

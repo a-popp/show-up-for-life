@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "integrations": {
+    "github-mcp-server": {
+      "blockedTools": [
+        "delete_repository"
+      ],
+      "repositoryScope": "a-popp/show-up-for-life"
+    },
+    "digitalocean-apps": {
+      "blockedTools": [
+        "apps-delete"
+      ]
+    },
+    "digitalocean-databases": {
+      "blockedTools": [
+        "db-cluster-delete",
+        "db-cluster-delete-topic",
+        "db-cluster-delete-user"
+      ]
+    },
+    "namecheap-connector": {
+      "blockedTools": [
+        "dns_records_delete"
+      ],
+      "executorTools": [
+        "catalog_execute_read",
+        "catalog_execute_write",
+        "catalog_execute_sensitive_write"
+      ],
+      "nestedToolInputKey": "tool"
+    }
+  }
+}
